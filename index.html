@@ -186,6 +186,10 @@
         <span class="w-2 h-2 rounded-full bg-secondary"></span>
         <span class="text-[11px] font-semibold text-on-surface-variant" id="mode-badge">Hybrid RAG</span>
       </div>
+      <button class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-secondary/15 hover:bg-secondary/25 border border-secondary/30 text-secondary text-[11px] font-semibold transition-all" onclick="openModal('hire-modal')">
+        <span class="material-symbols-outlined text-[14px]">handshake</span>
+        <span>Hợp tác / Phỏng vấn</span>
+      </button>
       <button class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-surface-container hover:bg-surface-container-high border border-outline-variant/40 text-on-surface-variant hover:text-on-surface text-[11px] font-semibold transition-all" onclick="openCommandModal()">
         <span class="material-symbols-outlined text-[14px]">search</span>
         <span>Ctrl+K</span>
@@ -372,6 +376,43 @@
         <button class="flex-1 py-2 px-3 rounded-lg bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-fixed text-[13px] font-semibold" onclick="uploadKnowledge()">Lưu &amp; Re-index</button>
         <button class="flex-1 py-2 px-3 rounded-lg bg-surface-container border border-outline-variant/50 text-on-surface text-[12.5px] font-medium" onclick="reindexKnowledge()">Re-index toàn bộ</button>
       </div>
+    </div>
+  </div>
+</div>
+
+<!-- Hire / Interview Lead Modal -->
+<div class="fixed inset-0 z-50 hidden items-center justify-center bg-surface-container-lowest/80 backdrop-blur-sm p-4" id="hire-modal" onclick="closeModalOnBackdrop(event, 'hire-modal')">
+  <div class="w-full max-w-md rounded-xl bg-surface-container-low border border-outline-variant/50 shadow-2xl overflow-hidden" onclick="event.stopPropagation()">
+    <div class="flex items-center justify-between px-5 py-3.5 border-b border-outline-variant/30">
+      <h3 class="font-display font-semibold text-[15px] text-on-surface">🤝 Kết nối Phỏng vấn / Hợp tác</h3>
+      <button class="p-1 rounded-lg text-on-surface-variant hover:bg-surface-container" onclick="closeModal('hire-modal')">✕</button>
+    </div>
+    <div class="p-5 flex flex-col gap-3">
+      <div class="grid grid-cols-2 gap-2.5">
+        <div>
+          <label class="block text-[12px] font-semibold text-on-surface-variant mb-1">Họ tên *</label>
+          <input class="w-full rounded-lg bg-surface-container border border-outline-variant/50 text-on-surface text-[13px] p-2" id="lead-name" placeholder="Nguyễn Văn A" type="text"/>
+        </div>
+        <div>
+          <label class="block text-[12px] font-semibold text-on-surface-variant mb-1">Email *</label>
+          <input class="w-full rounded-lg bg-surface-container border border-outline-variant/50 text-on-surface text-[13px] p-2" id="lead-email" placeholder="hr@company.com" type="email"/>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-2.5">
+        <div>
+          <label class="block text-[12px] font-semibold text-on-surface-variant mb-1">Công ty</label>
+          <input class="w-full rounded-lg bg-surface-container border border-outline-variant/50 text-on-surface text-[13px] p-2" id="lead-company" placeholder="Tên công ty" type="text"/>
+        </div>
+        <div>
+          <label class="block text-[12px] font-semibold text-on-surface-variant mb-1">Vị trí quan tâm</label>
+          <input class="w-full rounded-lg bg-surface-container border border-outline-variant/50 text-on-surface text-[13px] p-2" id="lead-role" placeholder="PM / BA / Full-Stack" type="text"/>
+        </div>
+      </div>
+      <div>
+        <label class="block text-[12px] font-semibold text-on-surface-variant mb-1">Lời nhắn / Lịch hẹn *</label>
+        <textarea class="w-full rounded-lg bg-surface-container border border-outline-variant/50 text-on-surface text-[13px] p-2" id="lead-msg" placeholder="Trao đổi về cơ hội phỏng vấn hoặc hợp tác dự án..." rows="3"></textarea>
+      </div>
+      <button class="w-full py-2.5 px-4 rounded-lg bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-fixed text-[13px] font-semibold" onclick="submitLead()">Gửi thông tin</button>
     </div>
   </div>
 </div>

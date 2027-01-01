@@ -17,16 +17,19 @@ if (!sessions.length) {
 
 const CHIPS = [
   { label: '/cv', q: '/cv', color: 'hover:text-primary' },
+  { label: '/jd (Chấm fit JD)', q: '/jd', color: 'hover:text-secondary' },
+  { label: '/hire', q: '/hire', color: 'hover:text-secondary' },
   { label: '/projects', q: '/projects', color: 'hover:text-secondary' },
   { label: '/graph', q: '/graph', color: 'hover:text-primary' },
   { label: '/music', q: '/music', color: 'hover:text-tertiary' },
   { label: 'Reputyze Asia?', q: 'Kinh nghiệm tại Reputyze Asia?', color: 'hover:text-primary' },
-  { label: 'Vittel AI RACE?', q: 'Vittel AI RACE 2026', color: 'hover:text-secondary' },
-  { label: 'Liên hệ?', q: 'Liên hệ qua đâu?', color: 'hover:text-primary' }
+  { label: 'Vittel AI RACE?', q: 'Vittel AI RACE 2026', color: 'hover:text-secondary' }
 ];
 
 const BUILTIN_PLUGINS_FALLBACK = [
   { name: 'resume-export', version: '2.0.0', description: 'Tạo tóm tắt CV chuẩn ATS / Portfolio (/cv)', trigger: '/cv' },
+  { name: 'jd-fit', version: '1.0.0', description: 'Đối chiếu JD và chấm điểm độ phù hợp (/jd)', trigger: '/jd' },
+  { name: 'hire-lead', version: '1.0.0', description: 'Kết nối phỏng vấn & hợp tác (/hire)', trigger: '/hire' },
   { name: 'project-explorer', version: '2.0.0', description: 'Lọc dự án nổi bật theo tech stack (/projects)', trigger: '/projects' },
   { name: 'knowledge-graph', version: '1.0.0', description: 'Mạng lưới liên kết Kỹ năng ↔ Dự án (/graph)', trigger: '/graph' },
   { name: 'music-showcase', version: '1.0.0', description: 'Hồ sơ sản xuất âm nhạc & YouTube (/music)', trigger: '/music' },
@@ -37,6 +40,8 @@ const BUILTIN_PLUGINS_FALLBACK = [
 ];
 
 const COMMANDS = [
+  { label: 'JD Fit Analyzer (/jd)', hint: 'Plugin', icon: 'fact_check', action: () => runQuickCommand('/jd') },
+  { label: 'Book Interview / Hire (/hire)', hint: 'Modal', icon: 'handshake', action: () => openModal('hire-modal') },
   { label: 'View Executive CV', hint: '/cv', icon: 'description', action: () => runQuickCommand('/cv') },
   { label: 'Explore Key Projects', hint: '/projects', icon: 'deployed_code', action: () => runQuickCommand('/projects') },
   { label: 'Knowledge Graph Explorer', hint: '/graph', icon: 'hub', action: () => runQuickCommand('/graph') },
@@ -664,6 +669,41 @@ function closeModal(id) {
   m.classList.remove('flex');
 }
 function closeModalOnBackdrop(e, id) { if (e.target.id === id) closeModal(id); }
+
+async function submitLead() {
+  const name = document.getElementById('lead-name').value.trim();
+  const email = document.getElementById('lead-email').value.trim();
+  const company = document.getElementById('lead-company').value.trim();
+  const role = document.getElementById('lead-role').value.trim();
+  const message = document.getElementById('lead-msg').value.trim();
+  if (!name || !email || !message) return showToast('Vui lòng nhập Tên, Email và Lời nhắn');
+
+  if (!backendOnline) {
+    window.location.href = `mailto:binhvo20055@gmail.com?subject=${encodeURIComponent(`[coDY Bot] ${role || 'Hợp tác'} - ${name}`)}&body=${encodeURIComponent(message)}`;
+    closeModal('hire-modal');
+    return;
+  }
+
+  try {
+    const res = await fetch('/api/leads', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name, email, company, role, message })
+    });
+    const data = await res.json();
+    if (data.ok) {
+      closeModal('hire-modal');
+      ['lead-name', 'lead-email', 'lead-company', 'lead-role', 'lead-msg'].forEach(id => {
+        document.getElementById(id).value = '';
+      });
+      showToast('Đã gửi thông tin! Võ Duy Bình sẽ phản hồi sớm.');
+    } else {
+      showToast(data.error || 'Không gửi được thông tin');
+    }
+  } catch {
+    showToast('Lỗi kết nối server');
+  }
+}
 
 // ===== UTILS =====
 function getTime() { return new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }); }

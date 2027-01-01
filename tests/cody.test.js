@@ -79,8 +79,16 @@ test('ChatService plugins & session isolation work', async () => {
   assert.equal(graphRes.plugin, 'knowledge-graph');
   assert.ok(graphRes.reply.includes('BTS Digital Twin'));
 
+  const jdRes = await bot.ask('/jd Tuyển IT PM BA Scrum Jira PRD React PostgreSQL', { sessionId: 's1' });
+  assert.equal(jdRes.plugin, 'jd-fit');
+  assert.ok(jdRes.reply.includes('Đánh giá mức độ phù hợp JD'));
+
+  const hireRes = await bot.ask('/hire', { sessionId: 's1' });
+  assert.equal(hireRes.plugin, 'hire-lead');
+  assert.ok(hireRes.reply.includes('Phỏng vấn') || hireRes.reply.includes('phỏng vấn'));
+
   await bot.ask('Dự án nổi bật?', { sessionId: 's2' });
-  assert.equal(bot.getSession('s1').history.length, 12);
+  assert.equal(bot.getSession('s1').history.length, 16);
   assert.equal(bot.getSession('s2').history.length, 2);
 
   bot.clearSession('s1');
@@ -111,6 +119,16 @@ test('HTTP Server API endpoints & security checks', async () => {
 
     const widget = await fetch(`${base}/widget/cody-widget.js`);
     assert.equal(widget.status, 200);
+
+    const leadRes = await fetch(`${base}/api/leads`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: 'HR Test', email: 'hr@example.com', company: 'TechCo', role: 'BA', message: 'Invite for interview' })
+    }).then(r => r.json());
+    assert.equal(leadRes.ok, true);
+
+    const analyticsRes = await fetch(`${base}/api/analytics`).then(r => r.json());
+    assert.ok(analyticsRes.inMemory.chunks > 0);
 
     // Path traversal protection
     const traversal = await fetch(`${base}/static/../package.json`);

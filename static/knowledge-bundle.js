@@ -1,6 +1,6 @@
 // Auto-generated from data/*.md by src/cli/build-pages.js — DO NOT EDIT MANUALLY
 window.CODY_KNOWLEDGE = {
-  "generatedAt": "2027-01-01T04:14:20.103Z",
+  "generatedAt": "2027-01-01T04:52:09.225Z",
   "files": [
     "vo_duy_binh.md"
   ],

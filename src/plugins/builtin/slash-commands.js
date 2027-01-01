@@ -20,6 +20,8 @@ export const slashCommandsPlugin = {
           '### ⚡ Lệnh & Plugin hỗ trợ',
           '- `/help` — Xem danh sách lệnh',
           '- `/cv` hoặc `/resume` — Xem CV tóm tắt chuẩn Markdown',
+          '- `/jd <nội dung JD>` — Chấm điểm độ phù hợp JD với hồ sơ',
+          '- `/hire` — Đặt lịch phỏng vấn / gửi lời mời hợp tác',
           '- `/projects [tech]` — Lọc dự án theo công nghệ (vd: `/projects python`)',
           '- `/graph [topic]` — Khám phá mạng lưới tri thức Kỹ năng ↔ Dự án',
           '- `/music` — Hồ sơ sản xuất âm nhạc & YouTube',

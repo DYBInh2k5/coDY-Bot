@@ -3,6 +3,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { RagEngine } from './rag-engine.js';
 import { LLMProvider } from './llm-provider.js';
+import { NeonDatabase } from './db.js';
 import { PluginRegistry } from '../plugins/registry.js';
 import { slashCommandsPlugin } from '../plugins/builtin/slash-commands.js';
 import { datetimeCalcPlugin } from '../plugins/builtin/datetime-calc.js';
@@ -12,13 +13,16 @@ import { projectExplorerPlugin } from '../plugins/builtin/project-explorer.js';
 import { resumeExportPlugin } from '../plugins/builtin/resume-export.js';
 import { musicShowcasePlugin } from '../plugins/builtin/music-showcase.js';
 import { knowledgeGraphPlugin } from '../plugins/builtin/knowledge-graph.js';
+import { jdFitPlugin } from '../plugins/builtin/jd-fit.js';
+import { hireLeadPlugin } from '../plugins/builtin/hire-lead.js';
 
 export class ChatService {
-  constructor({ dataDir, indexPath, llmConfig = {} } = {}) {
+  constructor({ dataDir, indexPath, llmConfig = {}, databaseUrl = '' } = {}) {
     this.dataDir = dataDir;
     this.indexPath = indexPath;
     this.rag = new RagEngine();
     this.llm = new LLMProvider(llmConfig);
+    this.db = new NeonDatabase(databaseUrl);
     this.plugins = new PluginRegistry();
     this.sessions = new Map();
     this.analytics = {
@@ -35,6 +39,8 @@ export class ChatService {
     this.plugins
       .register(slashCommandsPlugin)
       .register(resumeExportPlugin)
+      .register(hireLeadPlugin)
+      .register(jdFitPlugin)
       .register(datetimeCalcPlugin)
       .register(projectExplorerPlugin)
       .register(githubLivePlugin)
@@ -76,7 +82,13 @@ export class ChatService {
     const texts = this.rag.chunks.map(c => `${c.sectionPath || c.title}\n${c.text}`);
     const vectors = await activeLlm.embedBatch(texts);
     if (!vectors || vectors.length !== this.rag.chunks.length) {
-      return { ok: false, error: 'Cần cấu hình GEMINI_API_KEY để tạo Gemini embeddings.' };
+      // Persist asynchronously to Neon Postgres if configured
+    if (this.db.isConfigured()) {
+      this.db.saveMessage({ sessionId, role: 'user', content: cleanQuery, mode: 'user', confidence: 100 }).catch(() => {});
+      this.db.saveMessage({ sessionId, role: 'bot', content: finalReply, mode: generated.mode, confidence }).catch(() => {});
+    }
+
+    return { ok: false, error: 'Cần cấu hình GEMINI_API_KEY để tạo Gemini embeddings.' };
     }
     this.rag.setEmbeddings(vectors);
     if (this.indexPath) {
@@ -84,6 +96,12 @@ export class ChatService {
       fs.mkdirSync(path.dirname(embPath), { recursive: true });
       fs.writeFileSync(embPath, JSON.stringify({ model: 'gemini-embedding-001', vectors }), 'utf-8');
     }
+    // Persist asynchronously to Neon Postgres if configured
+    if (this.db.isConfigured()) {
+      this.db.saveMessage({ sessionId, role: 'user', content: cleanQuery, mode: 'user', confidence: 100 }).catch(() => {});
+      this.db.saveMessage({ sessionId, role: 'bot', content: finalReply, mode: generated.mode, confidence }).catch(() => {});
+    }
+
     return { ok: true, count: vectors.length };
   }
 
@@ -104,13 +122,25 @@ export class ChatService {
       createdAt: new Date().toISOString(),
       history: []
     });
+    // Persist asynchronously to Neon Postgres if configured
+    if (this.db.isConfigured()) {
+      this.db.saveMessage({ sessionId, role: 'user', content: cleanQuery, mode: 'user', confidence: 100 }).catch(() => {});
+      this.db.saveMessage({ sessionId, role: 'bot', content: finalReply, mode: generated.mode, confidence }).catch(() => {});
+    }
+
     return { ok: true, sessionId };
   }
 
   async ask(query, { sessionId = 'default', topK = 3, llmOverride = null } = {}) {
     const cleanQuery = String(query || '').trim();
     if (!cleanQuery) {
-      return {
+      // Persist asynchronously to Neon Postgres if configured
+    if (this.db.isConfigured()) {
+      this.db.saveMessage({ sessionId, role: 'user', content: cleanQuery, mode: 'user', confidence: 100 }).catch(() => {});
+      this.db.saveMessage({ sessionId, role: 'bot', content: finalReply, mode: generated.mode, confidence }).catch(() => {});
+    }
+
+    return {
         id: crypto.randomUUID(),
         reply: 'Vui lòng nhập câu hỏi của bạn.',
         sources: [],
@@ -188,6 +218,12 @@ export class ChatService {
       session.history = session.history.slice(-100);
     }
 
+    // Persist asynchronously to Neon Postgres if configured
+    if (this.db.isConfigured()) {
+      this.db.saveMessage({ sessionId, role: 'user', content: cleanQuery, mode: 'user', confidence: 100 }).catch(() => {});
+      this.db.saveMessage({ sessionId, role: 'bot', content: finalReply, mode: generated.mode, confidence }).catch(() => {});
+    }
+
     return {
       id: msgId,
       sessionId,
@@ -203,7 +239,33 @@ export class ChatService {
   recordFeedback(vote) {
     if (vote === 'up') this.analytics.feedback.up++;
     else if (vote === 'down') this.analytics.feedback.down++;
+    if (this.db.isConfigured() && (vote === 'up' || vote === 'down')) {
+      this.db.saveFeedback(vote).catch(() => {});
+    }
     return this.analytics.feedback;
+  }
+
+  async createLead(lead) {
+    const saved = this.db.isConfigured() ? await this.db.saveLead(lead) : null;
+    const webhookUrl = process.env.LEAD_WEBHOOK_URL;
+    if (webhookUrl) {
+      fetch(webhookUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          content: `📩 **New Lead on coDY Bot**\n- **Name:** ${lead.name}\n- **Email:** ${lead.email}\n- **Company:** ${lead.company || 'N/A'}\n- **Role:** ${lead.role || 'N/A'}\n- **Message:** ${lead.message}`
+        })
+      }).catch(() => {});
+    }
+    return {
+      ok: true,
+      persisted: Boolean(saved),
+      id: saved?.rows?.[0]?.id || null
+    };
+  }
+
+  async getLeads() {
+    return this.db.isConfigured() ? this.db.getLeads() : [];
   }
 
   getStats(sessionId = 'default') {
@@ -214,6 +276,12 @@ export class ChatService {
       .slice(0, 5)
       .map(([topic, count]) => ({ topic, count }));
 
+    // Persist asynchronously to Neon Postgres if configured
+    if (this.db.isConfigured()) {
+      this.db.saveMessage({ sessionId, role: 'user', content: cleanQuery, mode: 'user', confidence: 100 }).catch(() => {});
+      this.db.saveMessage({ sessionId, role: 'bot', content: finalReply, mode: generated.mode, confidence }).catch(() => {});
+    }
+
     return {
       ...ragStats,
       messages: session.history.length,
@@ -222,6 +290,7 @@ export class ChatService {
       feedback: this.analytics.feedback,
       topTopics,
       llmMode: this.llm.isConfigured() ? this.llm.provider : 'offline-rag',
+      dbConnected: this.db.isConfigured(),
       plugins: this.plugins.list()
     };
   }

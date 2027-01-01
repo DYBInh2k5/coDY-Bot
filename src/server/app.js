@@ -67,6 +67,31 @@ function reportErrorToSentry(err, req) {
   } catch {}
 }
 
+function getClientIp(req) {
+  const fwd = req.headers['x-forwarded-for'];
+  if (typeof fwd === 'string' && fwd.trim()) {
+    return fwd.split(',')[0].trim();
+  }
+  return req.socket?.remoteAddress || 'unknown';
+}
+
+function createRateLimiter({ windowMs = 60_000, maxRequests = 30 } = {}) {
+  const hits = new Map();
+  return ip => {
+    const now = Date.now();
+    const record = hits.get(ip);
+    if (!record || now - record.start > windowMs) {
+      hits.set(ip, { start: now, count: 1 });
+      return { allowed: true, remaining: maxRequests - 1 };
+    }
+    record.count++;
+    if (record.count > maxRequests) {
+      return { allowed: false, remaining: 0 };
+    }
+    return { allowed: true, remaining: maxRequests - record.count };
+  };
+}
+
 function setCors(res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
@@ -130,6 +155,8 @@ export function createAppServer(options = {}) {
     dataDir: options.dataDir || DATA_DIR,
     indexPath: options.indexPath || path.join(MODELS_DIR, 'knowledge.json')
   });
+  const checkChatLimit = createRateLimiter({ windowMs: 60_000, maxRequests: 40 });
+  const checkLeadLimit = createRateLimiter({ windowMs: 60_000, maxRequests: 10 });
 
   const server = http.createServer(async (req, res) => {
     if (req.method === 'OPTIONS') {
@@ -164,6 +191,44 @@ export function createAppServer(options = {}) {
       }
       if (req.method === 'GET' && pathname === '/api/plugins') {
         return sendJson(res, 200, { plugins: chatService.plugins.list() });
+      }
+      if (req.method === 'GET' && pathname === '/api/analytics') {
+        const dbStats = await chatService.db.getAnalytics();
+        return sendJson(res, 200, {
+          inMemory: chatService.getStats(),
+          database: dbStats
+        });
+      }
+
+      // Leads API (Hire / Interview Booking)
+      if (req.method === 'GET' && pathname === '/api/leads') {
+        const adminToken = process.env.ADMIN_TOKEN;
+        if (adminToken && req.headers.authorization !== `Bearer ${adminToken}`) {
+          return sendJson(res, 401, { error: 'Unauthorized' });
+        }
+        const leads = await chatService.getLeads();
+        return sendJson(res, 200, { leads });
+      }
+      if (req.method === 'POST' && pathname === '/api/leads') {
+        const limit = checkLeadLimit(getClientIp(req));
+        if (!limit.allowed) {
+          return sendJson(res, 429, { error: 'Quá nhiều yêu cầu, vui lòng thử lại sau 1 phút.' });
+        }
+        const body = await readJsonBody(req);
+        const name = String(body.name || '').trim();
+        const email = String(body.email || '').trim();
+        const message = String(body.message || '').trim();
+        if (!name || !email || !message) {
+          return sendJson(res, 400, { error: 'Vui lòng điền đầy đủ Tên, Email và Nội dung.' });
+        }
+        const result = await chatService.createLead({
+          name,
+          email,
+          company: String(body.company || '').trim(),
+          role: String(body.role || '').trim(),
+          message
+        });
+        return sendJson(res, 200, result);
       }
 
       // Knowledge API
@@ -208,6 +273,10 @@ export function createAppServer(options = {}) {
 
       // Chat endpoint
       if (req.method === 'POST' && (pathname === '/api/chat' || pathname === '/chat')) {
+        const limit = checkChatLimit(getClientIp(req));
+        if (!limit.allowed) {
+          return sendJson(res, 429, { error: 'Bạn đang gửi quá nhanh, vui lòng đợi vài giây.' });
+        }
         const body = await readJsonBody(req);
         const result = await chatService.ask(body.message || '', {
           sessionId: body.sessionId || 'default',
@@ -219,6 +288,10 @@ export function createAppServer(options = {}) {
 
       // Streaming SSE Chat endpoint
       if (req.method === 'POST' && pathname === '/api/chat/stream') {
+        const limit = checkChatLimit(getClientIp(req));
+        if (!limit.allowed) {
+          return sendJson(res, 429, { error: 'Bạn đang gửi quá nhanh, vui lòng đợi vài giây.' });
+        }
         const body = await readJsonBody(req);
         const result = await chatService.ask(body.message || '', {
           sessionId: body.sessionId || 'default',
