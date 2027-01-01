@@ -4,8 +4,8 @@
  */
 
 export class NeonDatabase {
-  constructor(connectionString = process.env.DATABASE_URL || '') {
-    this.connectionString = connectionString.trim();
+  constructor(connectionString) {
+    this.connectionString = (connectionString || process.env.DATABASE_URL || '').trim();
     this.endpoint = this._resolveEndpoint(this.connectionString);
   }
 

@@ -276,12 +276,6 @@ export class ChatService {
       .slice(0, 5)
       .map(([topic, count]) => ({ topic, count }));
 
-    // Persist asynchronously to Neon Postgres if configured
-    if (this.db.isConfigured()) {
-      this.db.saveMessage({ sessionId, role: 'user', content: cleanQuery, mode: 'user', confidence: 100 }).catch(() => {});
-      this.db.saveMessage({ sessionId, role: 'bot', content: finalReply, mode: generated.mode, confidence }).catch(() => {});
-    }
-
     return {
       ...ragStats,
       messages: session.history.length,
