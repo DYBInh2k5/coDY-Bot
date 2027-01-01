@@ -145,7 +145,7 @@ export class LLMProvider {
         const baseUrl = this.provider === 'groq'
           ? 'https://api.groq.com/openai/v1/chat/completions'
           : 'https://api.openai.com/v1/chat/completions';
-        const model = this.model || (this.provider === 'groq' ? 'llama-3.3-70b-versatile' : 'gpt-4o-mini');
+        const model = this.model || (this.provider === 'groq' ? 'openai/gpt-oss-120b' : 'gpt-4o-mini');
         const res = await fetch(baseUrl, {
           method: 'POST',
           headers: {
