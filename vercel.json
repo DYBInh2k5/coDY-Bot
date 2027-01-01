@@ -2,7 +2,7 @@
   "version": 2,
   "framework": null,
   "buildCommand": "node bin/cody.js build",
-  "outputDirectory": ".",
+  "outputDirectory": "static",
   "functions": {
     "api/index.js": {
       "includeFiles": "{data/**,models/**,static/**,widget/**,src/**}"
