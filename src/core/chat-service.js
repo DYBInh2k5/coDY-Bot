@@ -47,7 +47,11 @@ export class ChatService {
     if (this.dataDir) {
       this.rag.buildFromDirectory(this.dataDir);
       if (this.indexPath) {
-        this.rag.saveIndex(this.indexPath);
+        try {
+          this.rag.saveIndex(this.indexPath);
+        } catch {
+          // Ignore on read-only serverless filesystems (e.g., Vercel)
+        }
       }
     } else if (this.indexPath) {
       this.rag.loadIndex(this.indexPath);
