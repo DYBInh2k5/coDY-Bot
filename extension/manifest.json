@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "coDY Bot — AI Assistant",
+  "version": "2.1.0",
+  "description": "Trợ lý AI cá nhân của Võ Duy Bình (coDY) — hỗ trợ hỏi đáp nhanh & tra cứu văn bản bôi đen.",
+  "permissions": ["storage", "contextMenus"],
+  "host_permissions": ["http://localhost:5000/*", "https://*/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "coDY Bot"
+  }
+}
