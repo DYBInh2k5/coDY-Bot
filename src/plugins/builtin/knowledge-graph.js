@@ -1,12 +1,11 @@
 import { normalizeText } from '../../core/vietnamese.js';
 
 const GRAPH_RELATIONS = [
-  { node: 'Python', type: 'skill', related: ['AI Content Generator Pro', 'AI Video Script Studio', 'FastAPI', 'PyTorch', 'TensorFlow'] },
-  { node: 'TypeScript', type: 'skill', related: ['Social Growth Suite', 'E-commerce Analytics Pro', 'Next.js 14', 'NestJS', 'React'] },
-  { node: 'AI/ML', type: 'domain', related: ['Google Gemini', 'OpenAI GPT-4', 'Claude', 'LangChain', 'YOLO', 'Coursera AI/ML'] },
-  { node: 'Cloud & DevOps', type: 'domain', related: ['AWS Solutions Architect', 'GCP Cloud Architect', 'Azure AZ-900', 'Docker', 'Kubernetes'] },
-  { node: 'Music Production', type: 'domain', related: ['FL Studio', 'Ableton Live', 'YouTube @duybinh4741', '3 Electronic Albums', '500+ Beats'] },
-  { node: 'Tech Law', type: 'goal', related: ['Cử nhân Luật', 'Luật Kinh doanh', 'Luật Quốc tế', 'Tư vấn pháp lý Tech'] }
+  { node: 'PM & BA/PO', type: 'role', related: ['Reputyze Asia (Menas Group)', 'CRM / HRM / ERP / POS / SaaS', 'BRD / PRD / SRS', 'MoSCoW / RICE', 'Agile / Scrum', 'UAT & Go-live'] },
+  { node: 'Python & AI', type: 'skill', related: ['Vittel AI RACE 2026', 'BTS Digital Twin', 'Medical Knowledge Graph', 'LLM Inference Optimization', 'Prompt Firewall', 'E-UREKA 28'] },
+  { node: 'Full-Stack TS/JS', type: 'skill', related: ['HTQLLH (React/Node/PostgreSQL/VietQR)', 'DocuMind AI (Next.js 14/RAG)', 'ShopGenius AI', 'Music Player Pro v2'] },
+  { node: 'Mobile & Automation', type: 'domain', related: ['Flutter Task Planner (Inkdev)', 'ViewfinderMedia (n8n pipelines)', 'Cursor & Copilot', 'Speech-to-Text'] },
+  { node: 'Data & Support', type: 'domain', related: ['FBNC Data Analyst', 'Excel Pivot/VLOOKUP/SUMIFS', 'SQL Analytics', 'IT Helpdesk (SLA, LAN/WAN)', 'MOS'] }
 ];
 
 export const knowledgeGraphPlugin = {

@@ -1,6 +1,6 @@
 // Auto-generated from data/*.md by src/cli/build-pages.js — DO NOT EDIT MANUALLY
 window.CODY_KNOWLEDGE = {
-  "generatedAt": "2027-01-01T04:03:26.122Z",
+  "generatedAt": "2027-01-01T04:05:32.526Z",
   "files": [
     "vo_duy_binh.md"
   ],
@@ -9,313 +9,185 @@ window.CODY_KNOWLEDGE = {
       "id": "vo_duy_binh.md#1",
       "file": "vo_duy_binh.md",
       "title": "Thông tin cơ bản",
-      "sectionPath": "Võ Duy Bình - Hồ sơ cá nhân > Thông tin cơ bản",
-      "raw": "- **Họ tên:** Võ Duy Bình\n- **Nickname:** coDY\n- **Ngày sinh:** 02/07/2005 (19 tuổi)\n- **Vai trò:** Senior Full Stack Developer & AI Specialist\n- **Địa điểm:** Thành phố Hồ Chí Minh, Việt Nam\n- **Học vấn:** Sinh viên Đại học Hoa Sen\n- **Email:** binh.vd01500@sinhvien.hoasen.edu.vn\n- **GitHub:** https://github.com/DYBInh2k5\n- **GitLab:** https://gitlab.com/DYBInh2k5\n- **LinkedIn:** https://www.linkedin.com/in/bình-võ-duy-5a9891308/\n- **Facebook:** https://www.facebook.com/binhdzkosai18cm\n- **Instagram:** @codydyllian\n- **Threads:** @codydyllian\n- **Beacons (All links):** https://beacons.ai/codybih",
-      "text": "- Họ tên: Võ Duy Bình\n- Nickname: coDY\n- Ngày sinh: 02/07/2005 (19 tuổi)\n- Vai trò: Senior Full Stack Developer & AI Specialist\n- Địa điểm: Thành phố Hồ Chí Minh, Việt Nam\n- Học vấn: Sinh viên Đại học Hoa Sen\n- Email: binh.vd01500@sinhvien.hoasen.edu.vn\n- GitHub: https://github.com/DYBInh2k5\n- GitLab: https://gitlab.com/DYBInh2k5\n- LinkedIn: https://www.linkedin.com/in/bình-võ-duy-5a9891308/\n- Facebook: https://www.facebook.com/binhdzkosai18cm\n- Instagram: @codydyllian\n- Threads: @codydyllian\n- Beacons (All links): https://beacons.ai/codybih"
+      "sectionPath": "Võ Duy Bình (coDY) - Hồ sơ cá nhân & Chuyên môn > Thông tin cơ bản",
+      "raw": "- **Họ tên:** Võ Duy Bình\n- **Nickname:** coDY\n- **Ngày sinh:** 02/07/2005\n- **Vai trò:** IT Project Manager · Business Analyst / Product Owner · Full-Stack & Flutter Developer · AI Automation Builder\n- **Địa điểm:** Quận 7, TP. Hồ Chí Minh (Sẵn sàng On-site / Hybrid / Remote)\n- **Điện thoại:** +84 981 316 779 (0981 316 779)\n- **Email chính:** binhvo20055@gmail.com\n- **Email sinh viên:** binh.vd01500@sinhvien.hoasen.edu.vn\n- **Portfolio:** https://www.voduybinh272005.me/\n- **CV Hub (GitHub Pages):** https://dybinh2k5.github.io/CV-IT-/\n- **GitHub chính:** https://github.com/DYBInh2k5\n- **GitHub Work:** https://github.com/binhvo20055-cloud\n- **GitLab:** https://gitlab.com/DYBInh2k5\n- **LinkedIn:** https://www.linkedin.com/in/bình-võ-duy-5a9891308/\n- **Beacons (All links):** https://beacons.ai/codybih\n- **Facebook:** https://www.facebook.com/binhdzkosai18cm\n- **Instagram & Threads:** @codydyllian",
+      "text": "- Họ tên: Võ Duy Bình\n- Nickname: coDY\n- Ngày sinh: 02/07/2005\n- Vai trò: IT Project Manager · Business Analyst / Product Owner · Full-Stack & Flutter Developer · AI Automation Builder\n- Địa điểm: Quận 7, TP. Hồ Chí Minh (Sẵn sàng On-site / Hybrid / Remote)\n- Điện thoại: +84 981 316 779 (0981 316 779)\n- Email chính: binhvo20055@gmail.com\n- Email sinh viên: binh.vd01500@sinhvien.hoasen.edu.vn\n- Portfolio: https://www.voduybinh272005.me/\n- CV Hub (GitHub Pages): https://dybinh2k5.github.io/CV-IT-/\n- GitHub chính: https://github.com/DYBInh2k5\n- GitHub Work: https://github.com/binhvo20055-cloud\n- GitLab: https://gitlab.com/DYBInh2k5\n- LinkedIn: https://www.linkedin.com/in/bình-võ-duy-5a9891308/\n- Beacons (All links): https://beacons.ai/codybih\n- Facebook: https://www.facebook.com/binhdzkosai18cm\n- Instagram & Threads: @codydyllian"
     },
     {
       "id": "vo_duy_binh.md#2",
       "file": "vo_duy_binh.md",
-      "title": "Ngôn ngữ",
-      "sectionPath": "Võ Duy Bình - Hồ sơ cá nhân > Ngôn ngữ",
-      "raw": "- Tiếng Việt: Bản ngữ\n- English: IELTS 6.0 (Listening 6.5, Reading 6.5, Writing 5.5, Speaking 5.5), TOEIC 650\n- Tiếng Trung: HSK 3\n- Tiếng Nhật: JLPT N5\n- Tiếng Hàn: TOPIK 1",
-      "text": "- Tiếng Việt: Bản ngữ\n- English: IELTS 6.0 (Listening 6.5, Reading 6.5, Writing 5.5, Speaking 5.5), TOEIC 650\n- Tiếng Trung: HSK 3\n- Tiếng Nhật: JLPT N5\n- Tiếng Hàn: TOPIK 1"
+      "title": "Tóm tắt chuyên môn (Summary)",
+      "sectionPath": "Võ Duy Bình (coDY) - Hồ sơ cá nhân & Chuyên môn > Tóm tắt chuyên môn (Summary)",
+      "raw": "Sinh viên năm cuối ngành Kỹ thuật Phần mềm tại Đại học Hoa Sen (GPA 3.2/4.0, dự kiến tốt nghiệp 03/2027) với hơn 3 năm kinh nghiệm thực chiến qua các vai trò IT Helpdesk, Front-end Developer, Data Analyst, Mobile App Developer (Flutter), AI Automation và IT Project Manager / BA / PO. Gần đây nhất đảm nhiệm vị trí IT Project Manager & BA/PO tại Reputyze Asia quản lý triển khai các hệ thống doanh nghiệp (CRM, HRM, ERP, POS, SaaS) cho Tập đoàn Menas Group. Xây dựng các hệ thống Full-Stack production (React, Next.js, Node.js, PostgreSQL, Flutter, PHP) và ứng dụng AI hàng ngày (Cursor, Copilot, n8n, ChatGPT, Claude). IELTS 6.0, sẵn sàng làm việc ngay.",
+      "text": "Sinh viên năm cuối ngành Kỹ thuật Phần mềm tại Đại học Hoa Sen (GPA 3.2/4.0, dự kiến tốt nghiệp 03/2027) với hơn 3 năm kinh nghiệm thực chiến qua các vai trò IT Helpdesk, Front-end Developer, Data Analyst, Mobile App Developer (Flutter), AI Automation và IT Project Manager / BA / PO. Gần đây nhất đảm nhiệm vị trí IT Project Manager & BA/PO tại Reputyze Asia quản lý triển khai các hệ thống doanh nghiệp (CRM, HRM, ERP, POS, SaaS) cho Tập đoàn Menas Group. Xây dựng các hệ thống Full-Stack production (React, Next.js, Node.js, PostgreSQL, Flutter, PHP) và ứng dụng AI hàng ngày (Cursor, Copilot, n8n, ChatGPT, Claude). IELTS 6.0, sẵn sàng làm việc ngay."
     },
     {
       "id": "vo_duy_binh.md#3",
       "file": "vo_duy_binh.md",
-      "title": "Ngôn ngữ lập trình",
-      "sectionPath": "Võ Duy Bình - Hồ sơ cá nhân > Ngôn ngữ lập trình",
-      "raw": "JavaScript, TypeScript, Python, Java, C++, Go",
-      "text": "JavaScript, TypeScript, Python, Java, C++, Go"
+      "title": "Học vấn",
+      "sectionPath": "Võ Duy Bình (coDY) - Hồ sơ cá nhân & Chuyên môn > Học vấn",
+      "raw": "- **Trường:** Đại học Hoa Sen (Hoa Sen University)\n- **Chuyên ngành:** Kỹ thuật Phần mềm (Software Engineering - BSc.)\n- **Thời gian học:** 10/2023 – 12/2026 (Dự kiến tốt nghiệp: 03/2027)\n- **GPA:** 3.2 / 4.0",
+      "text": "- Trường: Đại học Hoa Sen (Hoa Sen University)\n- Chuyên ngành: Kỹ thuật Phần mềm (Software Engineering - BSc.)\n- Thời gian học: 10/2023 – 12/2026 (Dự kiến tốt nghiệp: 03/2027)\n- GPA: 3.2 / 4.0"
     },
     {
       "id": "vo_duy_binh.md#4",
       "file": "vo_duy_binh.md",
-      "title": "Đang học thêm",
-      "sectionPath": "Võ Duy Bình - Hồ sơ cá nhân > Đang học thêm",
-      "raw": "Advanced AI/ML, Cloud Architecture, Web3, Luật Kinh doanh\n\n---",
-      "text": "Advanced AI/ML, Cloud Architecture, Web3, Luật Kinh doanh"
+      "title": "Chứng chỉ & Ngoại ngữ",
+      "sectionPath": "Võ Duy Bình (coDY) - Hồ sơ cá nhân & Chuyên môn > Chứng chỉ & Ngoại ngữ",
+      "raw": "- **IELTS Academic:** 6.0 (đọc tài liệu kỹ thuật, viết email, giao tiếp công việc)\n- **MOS (Microsoft Office Specialist):** Thành thạo Word, Excel nâng cao (Pivot, VLOOKUP, SUMIFS), PowerPoint\n- **Hệ sinh thái công nghệ:** Thành thạo Microsoft (M365, Azure), Google Workspace, Apple/iOS\n- **Ngôn ngữ:** Tiếng Việt (bản ngữ), Tiếng Anh (IELTS 6.0)\n\n---",
+      "text": "- IELTS Academic: 6.0 (đọc tài liệu kỹ thuật, viết email, giao tiếp công việc)\n- MOS (Microsoft Office Specialist): Thành thạo Word, Excel nâng cao (Pivot, VLOOKUP, SUMIFS), PowerPoint\n- Hệ sinh thái công nghệ: Thành thạo Microsoft (M365, Azure), Google Workspace, Apple/iOS\n- Ngôn ngữ: Tiếng Việt (bản ngữ), Tiếng Anh (IELTS 6.0)"
     },
     {
       "id": "vo_duy_binh.md#5",
       "file": "vo_duy_binh.md",
-      "title": "TikTok",
-      "sectionPath": "Võ Duy Bình - Hồ sơ cá nhân > Kênh Social Media > TikTok",
-      "raw": "- **@ssbiiiiiiiii:** AI-powered Food Content & Recipes\n- **@dynamic2705:** AI Technology & Programming Tutorials\n- **@whyssb0:** AI Fashion Design & Style Recommendations",
-      "text": "- @ssbiiiiiiiii: AI-powered Food Content & Recipes\n- @dynamic2705: AI Technology & Programming Tutorials\n- @whyssb0: AI Fashion Design & Style Recommendations"
+      "title": "IT Project Manager · Business Analyst / Product Owner — Reputyze Asia (08/2026 – 12/2026)",
+      "sectionPath": "Võ Duy Bình (coDY) - Hồ sơ cá nhân & Chuyên môn > Kinh nghiệm làm việc (Work Experience) > IT Project Manager · Business Analyst / Product Owner — Reputyze Asia (08/2026 – 12/2026)",
+      "raw": "- **Khách hàng:** Tập đoàn Menas Group (TP. Hồ Chí Minh)\n- **Phạm vi:** Triển khai hệ thống doanh nghiệp CRM, HRM, ERP, màn hình POS và app SaaS quản lý khách hàng.\n- **Nghiệp vụ & Sản phẩm:** Thực hiện Product Discovery (phỏng vấn & khảo sát người dùng), viết BRD/PRD/SRS, User Stories kèm Acceptance Criteria, ưu tiên tính năng theo MoSCoW / RICE.\n- **Quản lý dự án:** Lập kế hoạch, điều phối cross-functional team (Dev, Tester, BA) theo Agile/Scrum từ kick-off đến go-live và hypercare; theo dõi tiến độ hàng ngày, escalate blockers và báo cáo định kỳ cho cấp lãnh đạo (C-level).\n- **AI Automation:** Tự động hóa báo cáo và tài liệu qua ChatGPT, Copilot và n8n.",
+      "text": "- Khách hàng: Tập đoàn Menas Group (TP. Hồ Chí Minh)\n- Phạm vi: Triển khai hệ thống doanh nghiệp CRM, HRM, ERP, màn hình POS và app SaaS quản lý khách hàng.\n- Nghiệp vụ & Sản phẩm: Thực hiện Product Discovery (phỏng vấn & khảo sát người dùng), viết BRD/PRD/SRS, User Stories kèm Acceptance Criteria, ưu tiên tính năng theo MoSCoW / RICE.\n- Quản lý dự án: Lập kế hoạch, điều phối cross-functional team (Dev, Tester, BA) theo Agile/Scrum từ kick-off đến go-live và hypercare; theo dõi tiến độ hàng ngày, escalate blockers và báo cáo định kỳ cho cấp lãnh đạo (C-level).\n- AI Automation: Tự động hóa báo cáo và tài liệu qua ChatGPT, Copilot và n8n."
     },
     {
       "id": "vo_duy_binh.md#6",
       "file": "vo_duy_binh.md",
-      "title": "YouTube",
-      "sectionPath": "Võ Duy Bình - Hồ sơ cá nhân > Kênh Social Media > YouTube",
-      "raw": "- **@duybinh4741:** AI Music Generation & Production (10K+ subscribers)",
-      "text": "- @duybinh4741: AI Music Generation & Production (10K+ subscribers)"
+      "title": "AI Automation & Video Production Support — ViewfinderMedia (07/2025 – 09/2025)",
+      "sectionPath": "Võ Duy Bình (coDY) - Hồ sơ cá nhân & Chuyên môn > Kinh nghiệm làm việc (Work Experience) > AI Automation & Video Production Support — ViewfinderMedia (07/2025 – 09/2025)",
+      "raw": "- Xây dựng pipeline tự động hóa bằng **n8n** cho phân phối nội dung, xử lý metadata, quản lý asset và báo cáo hiệu suất.\n- Triển khai các công cụ AI (auto-subtitle, speech-to-text, AI video editing, Cursor, Copilot) vào quy trình sản xuất thực tế và đào tạo đội ngũ.",
+      "text": "- Xây dựng pipeline tự động hóa bằng n8n cho phân phối nội dung, xử lý metadata, quản lý asset và báo cáo hiệu suất.\n- Triển khai các công cụ AI (auto-subtitle, speech-to-text, AI video editing, Cursor, Copilot) vào quy trình sản xuất thực tế và đào tạo đội ngũ."
     },
     {
       "id": "vo_duy_binh.md#7",
       "file": "vo_duy_binh.md",
-      "title": "Instagram & Threads",
-      "sectionPath": "Võ Duy Bình - Hồ sơ cá nhân > Kênh Social Media > Instagram & Threads",
-      "raw": "- **@codydyllian:** Lifestyle & Tech Content",
-      "text": "- @codydyllian: Lifestyle & Tech Content"
+      "title": "Data Analyst Intern — FBNC (03/2025 – 05/2025)",
+      "sectionPath": "Võ Duy Bình (coDY) - Hồ sơ cá nhân & Chuyên môn > Kinh nghiệm làm việc (Work Experience) > Data Analyst Intern — FBNC (03/2025 – 05/2025)",
+      "raw": "- Phân tích dữ liệu hành vi mua sắm khách hàng, xác định pattern và điểm tắc nghẽn trong customer journey.\n- Làm sạch và tổng hợp dữ liệu đa nguồn bằng **Excel nâng cao** (Pivot, VLOOKUP, SUMIFS) và **SQL**; xây dựng dashboard và đề xuất giải pháp data-driven cải thiện tỷ lệ chuyển đổi và retention.",
+      "text": "- Phân tích dữ liệu hành vi mua sắm khách hàng, xác định pattern và điểm tắc nghẽn trong customer journey.\n- Làm sạch và tổng hợp dữ liệu đa nguồn bằng Excel nâng cao (Pivot, VLOOKUP, SUMIFS) và SQL; xây dựng dashboard và đề xuất giải pháp data-driven cải thiện tỷ lệ chuyển đổi và retention."
     },
     {
       "id": "vo_duy_binh.md#8",
       "file": "vo_duy_binh.md",
-      "title": "Beacons",
-      "sectionPath": "Võ Duy Bình - Hồ sơ cá nhân > Kênh Social Media > Beacons",
-      "raw": "- **beacons.ai/codybih:** Central hub cho tất cả kênh và dự án\n\n---",
-      "text": "- beacons.ai/codybih: Central hub cho tất cả kênh và dự án"
+      "title": "Mobile App Developer Intern (Flutter) — Inkdev Việt Nam (01/2025 – 02/2025)",
+      "sectionPath": "Võ Duy Bình (coDY) - Hồ sơ cá nhân & Chuyên môn > Kinh nghiệm làm việc (Work Experience) > Mobile App Developer Intern (Flutter) — Inkdev Việt Nam (01/2025 – 02/2025)",
+      "raw": "- Tham gia phát triển ứng dụng di động lịch & quản lý công việc bằng **Flutter**.\n- Chuyển đổi thiết kế Figma thành UI, quản lý state, xây dựng tính năng sự kiện/nhắc nhở/đồng bộ dữ liệu, tích hợp REST API và kiểm thử trên Android & iOS.",
+      "text": "- Tham gia phát triển ứng dụng di động lịch & quản lý công việc bằng Flutter.\n- Chuyển đổi thiết kế Figma thành UI, quản lý state, xây dựng tính năng sự kiện/nhắc nhở/đồng bộ dữ liệu, tích hợp REST API và kiểm thử trên Android & iOS."
     },
     {
       "id": "vo_duy_binh.md#9",
       "file": "vo_duy_binh.md",
-      "title": "Chuyên môn",
-      "sectionPath": "Võ Duy Bình - Hồ sơ cá nhân > Chuyên môn",
-      "raw": "- Full Stack Web Development (Frontend & Backend)\n- AI/ML Engineering (Machine Learning & Deep Learning)\n- Mobile App Development (Cross-platform Solutions)\n- Digital Marketing Strategy (SEO, SEM, Social Media Marketing)\n- Content Creation & Strategy (Video Production, Technical Writing)\n- Cloud Architecture (AWS, Azure, DevOps)\n- Personal Branding (Content Creator, KOL, Community Building)\n- Music Production & Audio Engineering (Beat Making, Mixing & Mastering)\n\n---",
-      "text": "- Full Stack Web Development (Frontend & Backend)\n- AI/ML Engineering (Machine Learning & Deep Learning)\n- Mobile App Development (Cross-platform Solutions)\n- Digital Marketing Strategy (SEO, SEM, Social Media Marketing)\n- Content Creation & Strategy (Video Production, Technical Writing)\n- Cloud Architecture (AWS, Azure, DevOps)\n- Personal Branding (Content Creator, KOL, Community Building)\n- Music Production & Audio Engineering (Beat Making, Mixing & Mastering)"
+      "title": "Front-end Developer Intern — Microsoft for Startups Program (03/2024 – 08/2024)",
+      "sectionPath": "Võ Duy Bình (coDY) - Hồ sơ cá nhân & Chuyên môn > Kinh nghiệm làm việc (Work Experience) > Front-end Developer Intern — Microsoft for Startups Program (03/2024 – 08/2024)",
+      "raw": "- Phát triển giao diện website responsive, tối ưu hiệu năng và UX cho các dự án startup với HTML, CSS, JavaScript, React.\n- Tiếp cận và làm việc theo chuẩn Agile trong hệ sinh thái Microsoft (Azure, Microsoft 365, GitHub).",
+      "text": "- Phát triển giao diện website responsive, tối ưu hiệu năng và UX cho các dự án startup với HTML, CSS, JavaScript, React.\n- Tiếp cận và làm việc theo chuẩn Agile trong hệ sinh thái Microsoft (Azure, Microsoft 365, GitHub)."
     },
     {
       "id": "vo_duy_binh.md#10",
       "file": "vo_duy_binh.md",
-      "title": "Frontend Development",
-      "sectionPath": "Võ Duy Bình - Hồ sơ cá nhân > Kỹ năng kỹ thuật > Frontend Development",
-      "raw": "- Frameworks: React, Next.js, Vue.js, Angular, Svelte, Solid.js\n- Styling: TailwindCSS, Bootstrap, Material-UI, Ant Design, Chakra UI\n- State Management: Redux, Zustand, MobX, Pinia, Context API\n- Build Tools: Vite, Webpack, Rollup, Parcel, Turbopack\n- Testing: Jest, Vitest, Cypress, Playwright, Testing Library",
-      "text": "- Frameworks: React, Next.js, Vue.js, Angular, Svelte, Solid.js\n- Styling: TailwindCSS, Bootstrap, Material-UI, Ant Design, Chakra UI\n- State Management: Redux, Zustand, MobX, Pinia, Context API\n- Build Tools: Vite, Webpack, Rollup, Parcel, Turbopack\n- Testing: Jest, Vitest, Cypress, Playwright, Testing Library"
+      "title": "IT Helpdesk (Outsourced) — Trường Quốc tế tại TP.HCM (10/2023 – 12/2023)",
+      "sectionPath": "Võ Duy Bình (coDY) - Hồ sơ cá nhân & Chuyên môn > Kinh nghiệm làm việc (Work Experience) > IT Helpdesk (Outsourced) — Trường Quốc tế tại TP.HCM (10/2023 – 12/2023)",
+      "raw": "- Hỗ trợ kỹ thuật on-site toàn trường: cài đặt/bảo trì PC, máy in, thiết bị văn phòng, mạng LAN/WAN/WiFi, quản lý tài khoản người dùng & email.\n- Tiếp nhận ticket, phân loại và xử lý sự cố phần cứng/phần mềm đúng SLA.\n\n---",
+      "text": "- Hỗ trợ kỹ thuật on-site toàn trường: cài đặt/bảo trì PC, máy in, thiết bị văn phòng, mạng LAN/WAN/WiFi, quản lý tài khoản người dùng & email.\n- Tiếp nhận ticket, phân loại và xử lý sự cố phần cứng/phần mềm đúng SLA."
     },
     {
       "id": "vo_duy_binh.md#11",
       "file": "vo_duy_binh.md",
-      "title": "Backend Development",
-      "sectionPath": "Võ Duy Bình - Hồ sơ cá nhân > Kỹ năng kỹ thuật > Backend Development",
-      "raw": "- Node.js: Express, NestJS, Koa, Fastify, Hapi\n- Python: Django, FastAPI, Flask, Pyramid, Sanic\n- Java: Spring Boot, Spring MVC, Jakarta EE, Micronaut\n- Go: Gin, Echo, Fiber, Chi\n- Ruby: Ruby on Rails, Sinatra\n- PHP: Laravel, Symfony, CodeIgniter, Lumen\n- API Design: RESTful, GraphQL, gRPC, WebSocket, SOAP",
-      "text": "- Node.js: Express, NestJS, Koa, Fastify, Hapi\n- Python: Django, FastAPI, Flask, Pyramid, Sanic\n- Java: Spring Boot, Spring MVC, Jakarta EE, Micronaut\n- Go: Gin, Echo, Fiber, Chi\n- Ruby: Ruby on Rails, Sinatra\n- PHP: Laravel, Symfony, CodeIgniter, Lumen\n- API Design: RESTful, GraphQL, gRPC, WebSocket, SOAP"
+      "title": "Vittel AI RACE 2026 (3 AI Challenges)",
+      "sectionPath": "Võ Duy Bình (coDY) - Hồ sơ cá nhân & Chuyên môn > Dự án nổi bật (Key Projects) > Vittel AI RACE 2026 (3 AI Challenges)",
+      "raw": "- **Bài 1 — BTS Digital Twin (Novel View Synthesis):** https://github.com/DYBInh2k5/BTS-Digital-Twin\n- **Bài 2 — Ontological Reasoning in Medical Knowledge Retrieval:** https://github.com/DYBInh2k5/Ontological-Reasoning-in-Medical-Knowledge-Retrieval\n- **Bài 3 — LLM Inference Optimization Challenge:** https://github.com/DYBInh2k5/LLM-Inference-Optimization-Challenge\n- **Tech Stack:** Python, Deep Learning, LLM Inference Optimization, Computer Vision, Knowledge Graph.",
+      "text": "- Bài 1 — BTS Digital Twin (Novel View Synthesis): https://github.com/DYBInh2k5/BTS-Digital-Twin\n- Bài 2 — Ontological Reasoning in Medical Knowledge Retrieval: https://github.com/DYBInh2k5/Ontological-Reasoning-in-Medical-Knowledge-Retrieval\n- Bài 3 — LLM Inference Optimization Challenge: https://github.com/DYBInh2k5/LLM-Inference-Optimization-Challenge\n- Tech Stack: Python, Deep Learning, LLM Inference Optimization, Computer Vision, Knowledge Graph."
     },
     {
       "id": "vo_duy_binh.md#12",
       "file": "vo_duy_binh.md",
-      "title": "Mobile Development",
-      "sectionPath": "Võ Duy Bình - Hồ sơ cá nhân > Kỹ năng kỹ thuật > Mobile Development",
-      "raw": "- Cross-platform: React Native, Flutter, .NET MAUI, Ionic\n- Native: Kotlin (Android), Swift (iOS), Java, Objective-C",
-      "text": "- Cross-platform: React Native, Flutter, .NET MAUI, Ionic\n- Native: Kotlin (Android), Swift (iOS), Java, Objective-C"
+      "title": "Hệ thống Quản lý Trường học (HTQLLH) — Đang vận hành thực tế tại trường",
+      "sectionPath": "Võ Duy Bình (coDY) - Hồ sơ cá nhân & Chuyên môn > Dự án nổi bật (Key Projects) > Hệ thống Quản lý Trường học (HTQLLH) — Đang vận hành thực tế tại trường",
+      "raw": "- Hệ thống quản lý trường THPT/THCS theo Thông tư 22 với phân quyền RBAC, xác thực và thanh toán học phí **VietQR**.\n- **Tech Stack:** React, Tailwind CSS, Node.js, Express.js, Clean Architecture, Neon PostgreSQL, REST API, Vercel.\n- **Links:** GitHub `github.com/DYBInh2k5/Phat-Trien-Du-An-Phan-Mem` · Live: `https://htqllh-frontend.vercel.app` · API: `https://htqllh-backend.vercel.app`",
+      "text": "- Hệ thống quản lý trường THPT/THCS theo Thông tư 22 với phân quyền RBAC, xác thực và thanh toán học phí VietQR.\n- Tech Stack: React, Tailwind CSS, Node.js, Express.js, Clean Architecture, Neon PostgreSQL, REST API, Vercel.\n- Links: GitHub github.com/DYBInh2k5/Phat-Trien-Du-An-Phan-Mem · Live: https://htqllh-frontend.vercel.app · API: https://htqllh-backend.vercel.app"
     },
     {
       "id": "vo_duy_binh.md#13",
       "file": "vo_duy_binh.md",
-      "title": "AI/ML",
-      "sectionPath": "Võ Duy Bình - Hồ sơ cá nhân > Kỹ năng kỹ thuật > AI/ML",
-      "raw": "- Frameworks: TensorFlow, PyTorch, Keras, Scikit-learn\n- Platforms: OpenAI GPT, Anthropic Claude, Google Gemini\n- Tools: LangChain, AutoML, MLflow, Weights & Biases\n- Computer Vision: OpenCV, YOLO, MediaPipe, PIL\n- Data Science: Pandas, NumPy, Matplotlib, Seaborn, Plotly",
-      "text": "- Frameworks: TensorFlow, PyTorch, Keras, Scikit-learn\n- Platforms: OpenAI GPT, Anthropic Claude, Google Gemini\n- Tools: LangChain, AutoML, MLflow, Weights & Biases\n- Computer Vision: OpenCV, YOLO, MediaPipe, PIL\n- Data Science: Pandas, NumPy, Matplotlib, Seaborn, Plotly"
+      "title": "DocuMind AI — AI Document Intelligence Platform",
+      "sectionPath": "Võ Duy Bình (coDY) - Hồ sơ cá nhân & Chuyên môn > Dự án nổi bật (Key Projects) > DocuMind AI — AI Document Intelligence Platform",
+      "raw": "- Nền tảng phân tích & hỏi đáp tài liệu thông minh bằng AI (RAG pipeline + vector search).\n- **Tech Stack:** Next.js 14, TypeScript, Supabase, Pinecone, OpenAI.\n- **Links:** GitHub `github.com/DYBInh2k5/DocuMind-AI` · Live: `https://docu-mind-ai-one.vercel.app`",
+      "text": "- Nền tảng phân tích & hỏi đáp tài liệu thông minh bằng AI (RAG pipeline + vector search).\n- Tech Stack: Next.js 14, TypeScript, Supabase, Pinecone, OpenAI.\n- Links: GitHub github.com/DYBInh2k5/DocuMind-AI · Live: https://docu-mind-ai-one.vercel.app"
     },
     {
       "id": "vo_duy_binh.md#14",
       "file": "vo_duy_binh.md",
-      "title": "Cloud & DevOps",
-      "sectionPath": "Võ Duy Bình - Hồ sơ cá nhân > Kỹ năng kỹ thuật > Cloud & DevOps",
-      "raw": "- Cloud: AWS, Azure, Google Cloud Platform (GCP)\n- Containerization: Docker, Kubernetes\n- CI/CD: Jenkins, GitHub Actions, GitLab CI\n- IaC: Terraform, Ansible, Pulumi\n- Monitoring: Prometheus, Grafana, ELK Stack, Datadog",
-      "text": "- Cloud: AWS, Azure, Google Cloud Platform (GCP)\n- Containerization: Docker, Kubernetes\n- CI/CD: Jenkins, GitHub Actions, GitLab CI\n- IaC: Terraform, Ansible, Pulumi\n- Monitoring: Prometheus, Grafana, ELK Stack, Datadog"
+      "title": "ShopGenius AI — AI E-Commerce Platform",
+      "sectionPath": "Võ Duy Bình (coDY) - Hồ sơ cá nhân & Chuyên môn > Dự án nổi bật (Key Projects) > ShopGenius AI — AI E-Commerce Platform",
+      "raw": "- Nền tảng thương mại điện tử tích hợp AI (thuộc GitHub work `binhvo20055-cloud`), triển khai production trên Netlify.\n- **Tech Stack:** TypeScript, AI, E-commerce.\n- **Links:** `https://shopgenius-ai.netlify.app` · GitHub `github.com/binhvo20055-cloud/AI_Shop_e-commerce`",
+      "text": "- Nền tảng thương mại điện tử tích hợp AI (thuộc GitHub work binhvo20055-cloud), triển khai production trên Netlify.\n- Tech Stack: TypeScript, AI, E-commerce.\n- Links: https://shopgenius-ai.netlify.app · GitHub github.com/binhvo20055-cloud/AI_Shop_e-commerce"
     },
     {
       "id": "vo_duy_binh.md#15",
       "file": "vo_duy_binh.md",
-      "title": "Databases",
-      "sectionPath": "Võ Duy Bình - Hồ sơ cá nhân > Kỹ năng kỹ thuật > Databases",
-      "raw": "- NoSQL: MongoDB, CouchDB, DynamoDB, Cassandra, Firestore\n- SQL: PostgreSQL, MySQL, MariaDB, SQLite\n- Cache: Redis, Memcached\n- Cloud DB: Firebase, Supabase, PlanetScale, Neon\n- Message Queues: RabbitMQ, Apache Kafka, AWS SQS",
-      "text": "- NoSQL: MongoDB, CouchDB, DynamoDB, Cassandra, Firestore\n- SQL: PostgreSQL, MySQL, MariaDB, SQLite\n- Cache: Redis, Memcached\n- Cloud DB: Firebase, Supabase, PlanetScale, Neon\n- Message Queues: RabbitMQ, Apache Kafka, AWS SQS"
+      "title": "Flutter Task Planner App",
+      "sectionPath": "Võ Duy Bình (coDY) - Hồ sơ cá nhân & Chuyên môn > Dự án nổi bật (Key Projects) > Flutter Task Planner App",
+      "raw": "- Ứng dụng di động quản lý công việc & lịch (Android/iOS) kèm backend API triển khai trên Vercel.\n- **Tech Stack:** Flutter, Dart, TypeScript, REST API.\n- **Links:** GitHub `github.com/DYBInh2k5/Task-Planner-Mobile-App` · API: `https://task-planner-backend-iota.vercel.app`",
+      "text": "- Ứng dụng di động quản lý công việc & lịch (Android/iOS) kèm backend API triển khai trên Vercel.\n- Tech Stack: Flutter, Dart, TypeScript, REST API.\n- Links: GitHub github.com/DYBInh2k5/Task-Planner-Mobile-App · API: https://task-planner-backend-iota.vercel.app"
     },
     {
       "id": "vo_duy_binh.md#16",
       "file": "vo_duy_binh.md",
-      "title": "Business Intelligence & Data Analysis",
-      "sectionPath": "Võ Duy Bình - Hồ sơ cá nhân > Kỹ năng kỹ thuật > Business Intelligence & Data Analysis",
-      "raw": "- Power BI, Tableau, Qlik Sense, Looker\n- Apache Spark, Databricks, Snowflake\n- Apache Airflow, Talend, Informatica\n- D3.js, Chart.js, Grafana, Kibana\n- SPSS, SAS, Stata, R, Minitab",
-      "text": "- Power BI, Tableau, Qlik Sense, Looker\n- Apache Spark, Databricks, Snowflake\n- Apache Airflow, Talend, Informatica\n- D3.js, Chart.js, Grafana, Kibana\n- SPSS, SAS, Stata, R, Minitab"
+      "title": "Các dự án Web & AI khác đã deploy",
+      "sectionPath": "Võ Duy Bình (coDY) - Hồ sơ cá nhân & Chuyên môn > Dự án nổi bật (Key Projects) > Các dự án Web & AI khác đã deploy",
+      "raw": "- **VO DUY BINH Fashion:** `https://vo-duy-binh-fashion.vercel.app` (React, JavaScript)\n- **Coffee E-Commerce Web App:** `https://coffewebapp.vercel.app` (TypeScript, Next.js/React)\n- **Music Player Pro v2:** `https://music-player-pro-v2.vercel.app` (TypeScript)\n- **Tin Trong Ngày (RSS Aggregator):** `https://tin-trong-ngay.vercel.app` (JavaScript)\n- **AI Bookmark Hub:** `https://ai-bookmark-hub-nine.vercel.app` (TypeScript, AI)\n- **Student Management System:** `https://studentsystem-red.vercel.app` (TypeScript)\n- **PHP Project Management & WordPress WooCommerce Shop:** PHP, MySQL, WordPress, WooCommerce (`github.com/DYBInh2k5/Project-Management-System`, `github.com/DYBInh2k5/wordpress_Shop`)\n- **AI & Research Repos:** `Eureka_28` (E-UREKA 28), `prompt_firewall_binary_project` (AI Security), `doc-ai`, `ai-agile-workspace`, `Duy-Binh-Survival-Shooter` (Python/Pygame).\n\n---",
+      "text": "- VO DUY BINH Fashion: https://vo-duy-binh-fashion.vercel.app (React, JavaScript)\n- Coffee E-Commerce Web App: https://coffewebapp.vercel.app (TypeScript, Next.js/React)\n- Music Player Pro v2: https://music-player-pro-v2.vercel.app (TypeScript)\n- Tin Trong Ngày (RSS Aggregator): https://tin-trong-ngay.vercel.app (JavaScript)\n- AI Bookmark Hub: https://ai-bookmark-hub-nine.vercel.app (TypeScript, AI)\n- Student Management System: https://studentsystem-red.vercel.app (TypeScript)\n- PHP Project Management & WordPress WooCommerce Shop: PHP, MySQL, WordPress, WooCommerce (github.com/DYBInh2k5/Project-Management-System, github.com/DYBInh2k5/wordpress_Shop)\n- AI & Research Repos: Eureka_28 (E-UREKA 28), prompt_firewall_binary_project (AI Security), doc-ai, ai-agile-workspace, Duy-Binh-Survival-Shooter (Python/Pygame)."
     },
     {
       "id": "vo_duy_binh.md#17",
       "file": "vo_duy_binh.md",
-      "title": "Microsoft Office (Expert Level - MOS Certified)",
-      "sectionPath": "Võ Duy Bình - Hồ sơ cá nhân > Kỹ năng kỹ thuật > Microsoft Office (Expert Level - MOS Certified)",
-      "raw": "- Word: Advanced formatting, Mail Merge, Templates, Macros\n- Excel: Advanced formulas, Pivot Tables, Data Analysis, VBA Programming\n- PowerPoint: Professional presentations, Animation, Templates\n- Access: Database design, SQL queries, Forms, Reports\n- Outlook: Email management, Calendar integration, Rules & Automation\n- OneNote, Teams",
-      "text": "- Word: Advanced formatting, Mail Merge, Templates, Macros\n- Excel: Advanced formulas, Pivot Tables, Data Analysis, VBA Programming\n- PowerPoint: Professional presentations, Animation, Templates\n- Access: Database design, SQL queries, Forms, Reports\n- Outlook: Email management, Calendar integration, Rules & Automation\n- OneNote, Teams"
+      "title": "Thành tích & Hoạt động (Achievements)",
+      "sectionPath": "Võ Duy Bình (coDY) - Hồ sơ cá nhân & Chuyên môn > Thành tích & Hoạt động (Achievements)",
+      "raw": "- **Vittel AI RACE 2026:** Tham gia và giải quyết 3 bài toán AI thực chiến (Deep Learning, LLM, Computer Vision).\n- **E-UREKA 28:** Tham gia cuộc thi nghiên cứu khoa học AI (`Eureka_28`).\n- **Giải Khuyến Khích Vibe-Coding (Đại học Hoa Sen):** Dự án mô phỏng vũ trụ 3D.\n- **Club Lead — Game Club:** Đại học Hoa Sen.\n\n---",
+      "text": "- Vittel AI RACE 2026: Tham gia và giải quyết 3 bài toán AI thực chiến (Deep Learning, LLM, Computer Vision).\n- E-UREKA 28: Tham gia cuộc thi nghiên cứu khoa học AI (Eureka_28).\n- Giải Khuyến Khích Vibe-Coding (Đại học Hoa Sen): Dự án mô phỏng vũ trụ 3D.\n- Club Lead — Game Club: Đại học Hoa Sen."
     },
     {
       "id": "vo_duy_binh.md#18",
       "file": "vo_duy_binh.md",
-      "title": "Google Tools",
-      "sectionPath": "Võ Duy Bình - Hồ sơ cá nhân > Kỹ năng kỹ thuật > Google Tools",
-      "raw": "- Google Apps Script, Google Data Studio, Google BigQuery\n- Google Cloud Platform, Google Firebase\n- Google Analytics, Google Maps API\n\n---",
-      "text": "- Google Apps Script, Google Data Studio, Google BigQuery\n- Google Cloud Platform, Google Firebase\n- Google Analytics, Google Maps API"
+      "title": "PM & Business Analysis / Product Owner",
+      "sectionPath": "Võ Duy Bình (coDY) - Hồ sơ cá nhân & Chuyên môn > Kỹ năng kỹ thuật (Skills) > PM & Business Analysis / Product Owner",
+      "raw": "- Agile / Scrum, Project Planning, Milestone Tracking, Stakeholder Management, Risk & Blocker Handling\n- Product Discovery (User Interviews, Surveys), BRD / PRD / SRS, User Stories & Acceptance Criteria, MoSCoW / RICE, UAT, Go-live & Hypercare\n- Công cụ: Jira, MS Project, Notion, Confluence, Trello, Figma, Draw.io",
+      "text": "- Agile / Scrum, Project Planning, Milestone Tracking, Stakeholder Management, Risk & Blocker Handling\n- Product Discovery (User Interviews, Surveys), BRD / PRD / SRS, User Stories & Acceptance Criteria, MoSCoW / RICE, UAT, Go-live & Hypercare\n- Công cụ: Jira, MS Project, Notion, Confluence, Trello, Figma, Draw.io"
     },
     {
       "id": "vo_duy_binh.md#19",
       "file": "vo_duy_binh.md",
-      "title": "Chứng chỉ & Bằng cấp",
-      "sectionPath": "Võ Duy Bình - Hồ sơ cá nhân > Chứng chỉ & Bằng cấp",
-      "raw": "- AWS Certified Solutions Architect (Associate Level)\n- Google Cloud Professional (Cloud Architect)\n- Microsoft Azure Fundamentals (AZ-900)\n- Meta Blueprint Certified (Digital Marketing)\n- HubSpot Content Marketing Certification\n- Coursera AI/ML Specializations (Deep Learning, NLP)\n- Google Mobile Web Specialist Certification\n- CompTIA Security+ (IT Security Fundamentals)\n- IELTS Academic - Overall 6.0\n- TOEIC - 650\n- Microsoft Office Specialist (MOS) - Expert Level\n- JLPT N5 (Japanese)\n- TOPIK 1 (Korean)\n- HSK 3 (Chinese)\n\nXem toàn bộ chứng chỉ: https://github.com/DYBInh2k5/Certification\n\n---",
-      "text": "- AWS Certified Solutions Architect (Associate Level)\n- Google Cloud Professional (Cloud Architect)\n- Microsoft Azure Fundamentals (AZ-900)\n- Meta Blueprint Certified (Digital Marketing)\n- HubSpot Content Marketing Certification\n- Coursera AI/ML Specializations (Deep Learning, NLP)\n- Google Mobile Web Specialist Certification\n- CompTIA Security+ (IT Security Fundamentals)\n- IELTS Academic - Overall 6.0\n- TOEIC - 650\n- Microsoft Office Specialist (MOS) - Expert Level\n- JLPT N5 (Japanese)\n- TOPIK 1 (Korean)\n- HSK 3 (Chinese)\n\nXem toàn bộ chứng chỉ: https://github.com/DYBInh2k5/Certification"
+      "title": "Full-Stack & Mobile Development",
+      "sectionPath": "Võ Duy Bình (coDY) - Hồ sơ cá nhân & Chuyên môn > Kỹ năng kỹ thuật (Skills) > Full-Stack & Mobile Development",
+      "raw": "- **Frontend:** React, Next.js 14, TypeScript, JavaScript, HTML/CSS, Tailwind CSS, Responsive UI\n- **Backend:** Node.js, Express.js, Clean Architecture, REST API, PHP, WordPress/WooCommerce\n- **Mobile:** Flutter, Dart, Android SDK (API 36), REST API integration",
+      "text": "- Frontend: React, Next.js 14, TypeScript, JavaScript, HTML/CSS, Tailwind CSS, Responsive UI\n- Backend: Node.js, Express.js, Clean Architecture, REST API, PHP, WordPress/WooCommerce\n- Mobile: Flutter, Dart, Android SDK (API 36), REST API integration"
     },
     {
       "id": "vo_duy_binh.md#20",
       "file": "vo_duy_binh.md",
-      "title": "Giải thưởng & Thành tích",
-      "sectionPath": "Võ Duy Bình - Hồ sơ cá nhân > Giải thưởng & Thành tích",
-      "raw": "- National Hackathon 2023 - Top 10 Finalist\n- University Coding Competition - 1st Place\n- Music Production Battle - Best Electronic Track\n- Digital Marketing Challenge - Innovation Award\n- AI Hackathon - Best AI Implementation\n- Design Competition - Honorable Mention\n- Academic Excellence - Dean's List 3 semesters\n- Student Leadership - Outstanding Student Award\n- Đoàn viên ưu tú - Danh hiệu Đoàn viên xuất sắc\n- Sinh viên 5 tốt - Thành tích sinh viên toàn diện\n- Đại sứ xuất sắc - Student Ambassador Excellence Award\n- Tình nguyện tiêu biểu - Outstanding Volunteer Recognition\n\n---",
-      "text": "- National Hackathon 2023 - Top 10 Finalist\n- University Coding Competition - 1st Place\n- Music Production Battle - Best Electronic Track\n- Digital Marketing Challenge - Innovation Award\n- AI Hackathon - Best AI Implementation\n- Design Competition - Honorable Mention\n- Academic Excellence - Dean's List 3 semesters\n- Student Leadership - Outstanding Student Award\n- Đoàn viên ưu tú - Danh hiệu Đoàn viên xuất sắc\n- Sinh viên 5 tốt - Thành tích sinh viên toàn diện\n- Đại sứ xuất sắc - Student Ambassador Excellence Award\n- Tình nguyện tiêu biểu - Outstanding Volunteer Recognition"
+      "title": "Databases & Cloud / DevOps",
+      "sectionPath": "Võ Duy Bình (coDY) - Hồ sơ cá nhân & Chuyên môn > Kỹ năng kỹ thuật (Skills) > Databases & Cloud / DevOps",
+      "raw": "- **Databases:** PostgreSQL (Neon), MySQL, Supabase, SQLite, Pinecone (Vector DB), Schema Design, SQL\n- **Cloud & Deploy:** Vercel, Netlify, GitHub Pages, Azure, Firebase, Docker, Git, GitHub Actions, Linux basics",
+      "text": "- Databases: PostgreSQL (Neon), MySQL, Supabase, SQLite, Pinecone (Vector DB), Schema Design, SQL\n- Cloud & Deploy: Vercel, Netlify, GitHub Pages, Azure, Firebase, Docker, Git, GitHub Actions, Linux basics"
     },
     {
       "id": "vo_duy_binh.md#21",
       "file": "vo_duy_binh.md",
-      "title": "Kinh nghiệm làm việc",
-      "sectionPath": "Võ Duy Bình - Hồ sơ cá nhân > Kinh nghiệm làm việc",
-      "raw": "- Freelance Developer - Web & Mobile Apps (2022 - nay)\n- AI Consultant - Small Business AI Integration (2023 - nay)\n- Data Analyst Intern - E-commerce Company (2022-2023)\n- Music Producer - Freelance Beat Making (2021 - nay)\n- UI/UX Designer - Startup Projects (2022 - nay)\n- Mobile App Developer - Client Projects (2022 - nay)\n- Cybersecurity Assistant - University IT Department (2021-2022)\n- Digital Marketing Intern - Tech Startup (2021-2022)\n\n---",
-      "text": "- Freelance Developer - Web & Mobile Apps (2022 - nay)\n- AI Consultant - Small Business AI Integration (2023 - nay)\n- Data Analyst Intern - E-commerce Company (2022-2023)\n- Music Producer - Freelance Beat Making (2021 - nay)\n- UI/UX Designer - Startup Projects (2022 - nay)\n- Mobile App Developer - Client Projects (2022 - nay)\n- Cybersecurity Assistant - University IT Department (2021-2022)\n- Digital Marketing Intern - Tech Startup (2021-2022)"
+      "title": "AI & Automation / Data Analytics",
+      "sectionPath": "Võ Duy Bình (coDY) - Hồ sơ cá nhân & Chuyên môn > Kỹ năng kỹ thuật (Skills) > AI & Automation / Data Analytics",
+      "raw": "- **AI & Automation:** Cursor, GitHub Copilot, ChatGPT, Claude, n8n workflow automation, Vibe Coding, LLM / RAG pipelines, OpenAI, Deep Learning notebooks\n- **Data & QA:** Excel nâng cao (Pivot, VLOOKUP, SUMIFS), SQL analytics, Python basics, Jupyter Notebooks, Playwright, Postman CLI, UAT & Test Case\n\n---",
+      "text": "- AI & Automation: Cursor, GitHub Copilot, ChatGPT, Claude, n8n workflow automation, Vibe Coding, LLM / RAG pipelines, OpenAI, Deep Learning notebooks\n- Data & QA: Excel nâng cao (Pivot, VLOOKUP, SUMIFS), SQL analytics, Python basics, Jupyter Notebooks, Playwright, Postman CLI, UAT & Test Case"
     },
     {
       "id": "vo_duy_binh.md#22",
       "file": "vo_duy_binh.md",
-      "title": "AI Content Generator Pro",
-      "sectionPath": "Võ Duy Bình - Hồ sơ cá nhân > Dự án nổi bật > AI Content Generator Pro",
-      "raw": "- AI-powered tool tạo content tự động cho social media\n- Multi-platform content generation, smart hashtag, performance analytics\n- Tech Stack: Python, OpenAI GPT-4, FastAPI, React, TailwindCSS, MongoDB",
-      "text": "- AI-powered tool tạo content tự động cho social media\n- Multi-platform content generation, smart hashtag, performance analytics\n- Tech Stack: Python, OpenAI GPT-4, FastAPI, React, TailwindCSS, MongoDB"
+      "title": "Kênh Social Media & Sáng tạo nội dung",
+      "sectionPath": "Võ Duy Bình (coDY) - Hồ sơ cá nhân & Chuyên môn > Kênh Social Media & Sáng tạo nội dung",
+      "raw": "- **YouTube (@duybinh4741):** AI Music Generation & Production\n- **TikTok (@dynamic2705):** AI Technology & Programming Tutorials\n- **TikTok (@ssbiiiiiiiii):** AI-powered Food Content & Recipes\n- **TikTok (@whyssb0):** AI Fashion Design & Style Recommendations\n- **Beacons:** https://beacons.ai/codybih\n- **Portfolio:** https://www.voduybinh272005.me/\n\n---",
+      "text": "- YouTube (@duybinh4741): AI Music Generation & Production\n- TikTok (@dynamic2705): AI Technology & Programming Tutorials\n- TikTok (@ssbiiiiiiiii): AI-powered Food Content & Recipes\n- TikTok (@whyssb0): AI Fashion Design & Style Recommendations\n- Beacons: https://beacons.ai/codybih\n- Portfolio: https://www.voduybinh272005.me/"
     },
     {
       "id": "vo_duy_binh.md#23",
       "file": "vo_duy_binh.md",
-      "title": "Social Growth Suite",
-      "sectionPath": "Võ Duy Bình - Hồ sơ cá nhân > Dự án nổi bật > Social Growth Suite",
-      "raw": "- Comprehensive automation suite cho social media\n- Multi-account management, smart auto-reply chatbot, growth analytics\n- Tech Stack: Node.js, TypeScript, Express, Puppeteer, Redis, PostgreSQL",
-      "text": "- Comprehensive automation suite cho social media\n- Multi-account management, smart auto-reply chatbot, growth analytics\n- Tech Stack: Node.js, TypeScript, Express, Puppeteer, Redis, PostgreSQL"
-    },
-    {
-      "id": "vo_duy_binh.md#24",
-      "file": "vo_duy_binh.md",
-      "title": "E-commerce Analytics Pro",
-      "sectionPath": "Võ Duy Bình - Hồ sơ cá nhân > Dự án nổi bật > E-commerce Analytics Pro",
-      "raw": "- Real-time analytics platform cho online business\n- Real-time sales tracking, customer behavior analysis, revenue forecasting\n- Tech Stack: Next.js 14, TypeScript, PostgreSQL, Redis, AWS, Chart.js",
-      "text": "- Real-time analytics platform cho online business\n- Real-time sales tracking, customer behavior analysis, revenue forecasting\n- Tech Stack: Next.js 14, TypeScript, PostgreSQL, Redis, AWS, Chart.js"
-    },
-    {
-      "id": "vo_duy_binh.md#25",
-      "file": "vo_duy_binh.md",
-      "title": "AI Video Script Studio",
-      "sectionPath": "Võ Duy Bình - Hồ sơ cá nhân > Dự án nổi bật > AI Video Script Studio",
-      "raw": "- AI script generator cho content creators\n- GPT-4 powered script generation, SEO optimization, scene breakdown\n- Tech Stack: Python, FastAPI, OpenAI, React, Redux, MongoDB, Docker\n\n---",
-      "text": "- AI script generator cho content creators\n- GPT-4 powered script generation, SEO optimization, scene breakdown\n- Tech Stack: Python, FastAPI, OpenAI, React, Redux, MongoDB, Docker"
-    },
-    {
-      "id": "vo_duy_binh.md#26",
-      "file": "vo_duy_binh.md",
-      "title": "Sản xuất âm nhạc",
-      "sectionPath": "Võ Duy Bình - Hồ sơ cá nhân > Sản xuất âm nhạc",
-      "raw": "- DAWs: FL Studio, Ableton Live, Logic Pro X, Pro Tools, Cubase, Reaper, Studio One\n- Virtual Instruments: Serum, Massive X, Omnisphere, Kontakt, Arturia V Collection\n- Mixing & Mastering: iZotope Ozone, Waves, FabFilter, Slate Digital\n- Genres: Hip-hop, EDM, Pop, Lo-fi, Trap, Electronic Music\n- Đã hoàn thành 3 album nhạc điện tử, thư viện 500+ custom beats\n- Phân phối nhạc trên Spotify, Apple Music, YouTube\n\n---",
-      "text": "- DAWs: FL Studio, Ableton Live, Logic Pro X, Pro Tools, Cubase, Reaper, Studio One\n- Virtual Instruments: Serum, Massive X, Omnisphere, Kontakt, Arturia V Collection\n- Mixing & Mastering: iZotope Ozone, Waves, FabFilter, Slate Digital\n- Genres: Hip-hop, EDM, Pop, Lo-fi, Trap, Electronic Music\n- Đã hoàn thành 3 album nhạc điện tử, thư viện 500+ custom beats\n- Phân phối nhạc trên Spotify, Apple Music, YouTube"
-    },
-    {
-      "id": "vo_duy_binh.md#27",
-      "file": "vo_duy_binh.md",
-      "title": "Image Generation",
-      "sectionPath": "Võ Duy Bình - Hồ sơ cá nhân > AI Tools sử dụng > Image Generation",
-      "raw": "Midjourney, DALL-E, Stable Diffusion, RunwayML, Leonardo.ai, SeaArt, Ideogram, Playground AI",
-      "text": "Midjourney, DALL-E, Stable Diffusion, RunwayML, Leonardo.ai, SeaArt, Ideogram, Playground AI"
-    },
-    {
-      "id": "vo_duy_binh.md#28",
-      "file": "vo_duy_binh.md",
-      "title": "Video Production",
-      "sectionPath": "Võ Duy Bình - Hồ sơ cá nhân > AI Tools sử dụng > Video Production",
-      "raw": "Descript, Synthesia, Pictory, InVideo, Lumen5, HeyGen, Colossyan, Pika Labs, RunwayML",
-      "text": "Descript, Synthesia, Pictory, InVideo, Lumen5, HeyGen, Colossyan, Pika Labs, RunwayML"
-    },
-    {
-      "id": "vo_duy_binh.md#29",
-      "file": "vo_duy_binh.md",
-      "title": "Voice & Audio AI",
-      "sectionPath": "Võ Duy Bình - Hồ sơ cá nhân > AI Tools sử dụng > Voice & Audio AI",
-      "raw": "ElevenLabs, Whisper, Murf.ai, Play.ht, Lovo.ai, WellSaid Labs, Coqui TTS, RVC",
-      "text": "ElevenLabs, Whisper, Murf.ai, Play.ht, Lovo.ai, WellSaid Labs, Coqui TTS, RVC"
-    },
-    {
-      "id": "vo_duy_binh.md#30",
-      "file": "vo_duy_binh.md",
-      "title": "Music AI",
-      "sectionPath": "Võ Duy Bình - Hồ sơ cá nhân > AI Tools sử dụng > Music AI",
-      "raw": "Soundraw, AIVA, Amper Music, Mubert, Udio, Suno AI, Boomy, Loudly",
-      "text": "Soundraw, AIVA, Amper Music, Mubert, Udio, Suno AI, Boomy, Loudly"
-    },
-    {
-      "id": "vo_duy_binh.md#31",
-      "file": "vo_duy_binh.md",
-      "title": "Writing & Translation",
-      "sectionPath": "Võ Duy Bình - Hồ sơ cá nhân > AI Tools sử dụng > Writing & Translation",
-      "raw": "Grammarly, DeepL, ChatGPT, Claude, Jasper AI, Copy.ai, Writesonic, QuillBot",
-      "text": "Grammarly, DeepL, ChatGPT, Claude, Jasper AI, Copy.ai, Writesonic, QuillBot"
-    },
-    {
-      "id": "vo_duy_binh.md#32",
-      "file": "vo_duy_binh.md",
-      "title": "LLM Platforms",
-      "sectionPath": "Võ Duy Bình - Hồ sơ cá nhân > AI Tools sử dụng > LLM Platforms",
-      "raw": "OpenAI GPT-4, Claude 3, Google Gemini, Llama 2, Mistral, Cohere",
-      "text": "OpenAI GPT-4, Claude 3, Google Gemini, Llama 2, Mistral, Cohere"
-    },
-    {
-      "id": "vo_duy_binh.md#33",
-      "file": "vo_duy_binh.md",
-      "title": "Automation",
-      "sectionPath": "Võ Duy Bình - Hồ sơ cá nhân > AI Tools sử dụng > Automation",
-      "raw": "Zapier, Make.com, Bardeen, Airtable AI, IFTTT, Parabola\n\n---",
-      "text": "Zapier, Make.com, Bardeen, Airtable AI, IFTTT, Parabola"
-    },
-    {
-      "id": "vo_duy_binh.md#34",
-      "file": "vo_duy_binh.md",
-      "title": "Hoạt động cộng đồng & Lãnh đạo",
-      "sectionPath": "Võ Duy Bình - Hồ sơ cá nhân > Hoạt động cộng đồng & Lãnh đạo",
-      "raw": "- Tech Community Moderator - Vietnam Developer Forum\n- University Coding Club - President & Founder\n- AI Enthusiast Group - Lead Organizer\n- Music Production Community - Mentor & Contributor\n- Đoàn viên Đoàn Thanh niên Cộng sản Hồ Chí Minh\n- Chủ nhiệm Chi đoàn\n- Đại sứ Sinh viên\n- Sinh viên 5 tốt",
-      "text": "- Tech Community Moderator - Vietnam Developer Forum\n- University Coding Club - President & Founder\n- AI Enthusiast Group - Lead Organizer\n- Music Production Community - Mentor & Contributor\n- Đoàn viên Đoàn Thanh niên Cộng sản Hồ Chí Minh\n- Chủ nhiệm Chi đoàn\n- Đại sứ Sinh viên\n- Sinh viên 5 tốt"
-    },
-    {
-      "id": "vo_duy_binh.md#35",
-      "file": "vo_duy_binh.md",
-      "title": "Hoạt động tình nguyện",
-      "sectionPath": "Võ Duy Bình - Hồ sơ cá nhân > Hoạt động tình nguyện",
-      "raw": "- Tiếp sức mùa thi - Hỗ trợ thí sinh\n- Mùa hè xanh - Tình nguyện nông thôn\n- Hiến máu nhân đạo\n- Tết vì người nghèo\n- Trồng cây xanh - Bảo vệ môi trường\n- Thăm hỏi người già neo đơn\n- Tặng sách cho học sinh nghèo\n\n---",
-      "text": "- Tiếp sức mùa thi - Hỗ trợ thí sinh\n- Mùa hè xanh - Tình nguyện nông thôn\n- Hiến máu nhân đạo\n- Tết vì người nghèo\n- Trồng cây xanh - Bảo vệ môi trường\n- Thăm hỏi người già neo đơn\n- Tặng sách cho học sinh nghèo"
-    },
-    {
-      "id": "vo_duy_binh.md#36",
-      "file": "vo_duy_binh.md",
-      "title": "Mục tiêu học vấn tương lai",
-      "sectionPath": "Võ Duy Bình - Hồ sơ cá nhân > Mục tiêu học vấn tương lai",
-      "raw": "- Sau khi tốt nghiệp IT: Theo học Cử nhân Luật\n- Chuyên ngành: Luật Kinh doanh hoặc Luật Quốc tế\n- Kết hợp: Tech Law - Luật ứng dụng công nghệ\n- Mục tiêu: Trở thành chuyên gia về luật công nghệ\n- Vision: Bridge the gap between technology and legal frameworks\n- Ứng dụng: Tư vấn pháp lý cho startups và công ty tech\n\n---",
-      "text": "- Sau khi tốt nghiệp IT: Theo học Cử nhân Luật\n- Chuyên ngành: Luật Kinh doanh hoặc Luật Quốc tế\n- Kết hợp: Tech Law - Luật ứng dụng công nghệ\n- Mục tiêu: Trở thành chuyên gia về luật công nghệ\n- Vision: Bridge the gap between technology and legal frameworks\n- Ứng dụng: Tư vấn pháp lý cho startups và công ty tech"
-    },
-    {
-      "id": "vo_duy_binh.md#37",
-      "file": "vo_duy_binh.md",
-      "title": "Triết lý & Giá trị cốt lõi",
-      "sectionPath": "Võ Duy Bình - Hồ sơ cá nhân > Triết lý & Giá trị cốt lõi",
-      "raw": "- Mission: Empowering businesses with AI, Democratizing technology access\n- Vision: Leading AI innovation in Vietnam, Bridging technology and creativity\n- Values: Innovation & Excellence, Integrity & Transparency, Continuous Learning\n- Quote: \"Chuyển đổi ý tưởng thành giải pháp công nghệ\"\n- Quote: \"Innovation meets execution - Where AI transforms creativity into reality\"\n- Quote: \"Code is poetry written in logic.\" – Võ Duy Bình\n\n---",
-      "text": "- Mission: Empowering businesses with AI, Democratizing technology access\n- Vision: Leading AI innovation in Vietnam, Bridging technology and creativity\n- Values: Innovation & Excellence, Integrity & Transparency, Continuous Learning\n- Quote: \"Chuyển đổi ý tưởng thành giải pháp công nghệ\"\n- Quote: \"Innovation meets execution - Where AI transforms creativity into reality\"\n- Quote: \"Code is poetry written in logic.\" – Võ Duy Bình"
-    },
-    {
-      "id": "vo_duy_binh.md#38",
-      "file": "vo_duy_binh.md",
-      "title": "Sở thích & Đam mê",
-      "sectionPath": "Võ Duy Bình - Hồ sơ cá nhân > Sở thích & Đam mê",
-      "raw": "- Công nghệ: Đam mê mãnh liệt về IT và xu hướng công nghệ mới\n- Lối sống Healthy: Ăn uống lành mạnh, tập thể dục, yoga, meditation\n- Thể thao: Fan cuồng của Cristiano Ronaldo\n- Giải trí: WWE enthusiast từ năm 2010\n- Âm nhạc: Đam mê sản xuất âm nhạc, beat making, mixing & mastering\n- Học tập: Không ngừng cải thiện bản thân mỗi ngày\n- Ngôn ngữ: Đang mở rộng khả năng giao tiếp đa văn hóa\n\n---",
-      "text": "- Công nghệ: Đam mê mãnh liệt về IT và xu hướng công nghệ mới\n- Lối sống Healthy: Ăn uống lành mạnh, tập thể dục, yoga, meditation\n- Thể thao: Fan cuồng của Cristiano Ronaldo\n- Giải trí: WWE enthusiast từ năm 2010\n- Âm nhạc: Đam mê sản xuất âm nhạc, beat making, mixing & mastering\n- Học tập: Không ngừng cải thiện bản thân mỗi ngày\n- Ngôn ngữ: Đang mở rộng khả năng giao tiếp đa văn hóa"
-    },
-    {
-      "id": "vo_duy_binh.md#39",
-      "file": "vo_duy_binh.md",
       "title": "Liên hệ",
-      "sectionPath": "Võ Duy Bình - Hồ sơ cá nhân > Liên hệ",
-      "raw": "- Email: binh.vd01500@sinhvien.hoasen.edu.vn\n- Mở cho: Dự án Freelance, Hợp tác Chiến lược, Cơ hội Diễn thuyết, Tư vấn Công nghệ\n- Certification Portfolio: https://github.com/DYBInh2k5/Certification",
-      "text": "- Email: binh.vd01500@sinhvien.hoasen.edu.vn\n- Mở cho: Dự án Freelance, Hợp tác Chiến lược, Cơ hội Diễn thuyết, Tư vấn Công nghệ\n- Certification Portfolio: https://github.com/DYBInh2k5/Certification"
+      "sectionPath": "Võ Duy Bình (coDY) - Hồ sơ cá nhân & Chuyên môn > Liên hệ",
+      "raw": "- **Email:** binhvo20055@gmail.com (hoặc `binh.vd01500@sinhvien.hoasen.edu.vn`)\n- **Điện thoại / Zalo:** +84 981 316 779\n- **Website:** https://www.voduybinh272005.me/\n- **CV Hub:** https://dybinh2k5.github.io/CV-IT-/\n- **GitHub:** https://github.com/DYBInh2k5\n- **Mở cho các cơ hội:** IT PM / BA / PO · Full-Stack / Front-end / Flutter Developer · AI & Automation · QA / Data Analyst (On-site / Hybrid / Remote).",
+      "text": "- Email: binhvo20055@gmail.com (hoặc binh.vd01500@sinhvien.hoasen.edu.vn)\n- Điện thoại / Zalo: +84 981 316 779\n- Website: https://www.voduybinh272005.me/\n- CV Hub: https://dybinh2k5.github.io/CV-IT-/\n- GitHub: https://github.com/DYBInh2k5\n- Mở cho các cơ hội: IT PM / BA / PO · Full-Stack / Front-end / Flutter Developer · AI & Automation · QA / Data Analyst (On-site / Hybrid / Remote)."
     }
   ]
 };

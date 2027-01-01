@@ -69,7 +69,7 @@ test('ChatService plugins & session isolation work', async () => {
 
   const projRes = await bot.ask('/projects python', { sessionId: 's1' });
   assert.equal(projRes.plugin, 'project-explorer');
-  assert.ok(projRes.reply.includes('AI Content Generator Pro'));
+  assert.ok(projRes.reply.includes('Vittel AI RACE 2026'));
 
   const musicRes = await bot.ask('/music', { sessionId: 's1' });
   assert.equal(musicRes.plugin, 'music-showcase');
@@ -77,7 +77,7 @@ test('ChatService plugins & session isolation work', async () => {
 
   const graphRes = await bot.ask('/graph python', { sessionId: 's1' });
   assert.equal(graphRes.plugin, 'knowledge-graph');
-  assert.ok(graphRes.reply.includes('FastAPI'));
+  assert.ok(graphRes.reply.includes('BTS Digital Twin'));
 
   await bot.ask('Dự án nổi bật?', { sessionId: 's2' });
   assert.equal(bot.getSession('s1').history.length, 12);
