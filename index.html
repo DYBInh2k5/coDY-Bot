@@ -1,285 +1,385 @@
-﻿<!DOCTYPE html>
-<html lang="vi" data-theme="dark">
+<!DOCTYPE html>
+<html class="dark" lang="vi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>coDY â€” VÃµ Duy BÃ¬nh Â· AI Assistant &amp; Portfolio</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="static/style.css">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>coDY AI — Võ Duy Bình | Executive AI &amp; Portfolio</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          "outline": "#908fa0",
+          "outline-variant": "#464554",
+          "primary": "#c0c1ff",
+          "primary-container": "#8083ff",
+          "on-primary-fixed": "#07006c",
+          "secondary": "#4edea3",
+          "secondary-container": "#00a572",
+          "tertiary": "#ffb783",
+          "surface": "#111318",
+          "surface-container-lowest": "#0c0e13",
+          "surface-container-low": "#1a1b21",
+          "surface-container": "#1e1f25",
+          "surface-container-high": "#282a2f",
+          "on-surface": "#e2e2e9",
+          "on-surface-variant": "#c7c4d7"
+        },
+        fontFamily: {
+          display: ["Plus Jakarta Sans", "sans-serif"],
+          sans: ["Inter", "sans-serif"],
+          mono: ["JetBrains Mono", "monospace"]
+        }
+      }
+    }
+  }
+</script>
+<style>
+  .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  .md-content h3, .md-content h4 { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; font-size: 15px; margin: 10px 0 4px; color: #c0c1ff; }
+  .md-content h3:first-child { margin-top: 0; }
+  .md-content ul { list-style: disc; padding-left: 20px; margin: 6px 0; }
+  .md-content li { margin: 3px 0; }
+  .md-content a { color: #4edea3; text-decoration: underline; text-underline-offset: 2px; }
+  .md-content code { font-family: 'JetBrains Mono', monospace; background: rgba(255,255,255,0.08); padding: 1px 6px; border-radius: 5px; font-size: 12.5px; }
+  .md-content pre { background: #090b10; border: 1px solid rgba(70,69,84,0.5); padding: 10px 12px; border-radius: 10px; overflow-x: auto; margin: 8px 0; }
+  .md-content pre code { background: transparent; padding: 0; }
+  .md-content hr { border: none; border-top: 1px solid rgba(70,69,84,0.4); margin: 10px 0; }
+  html:not(.dark) body { background: #f8fafc !important; color: #0f172a !important; }
+  html:not(.dark) .bg-surface-container-lowest { background: #f8fafc !important; }
+  html:not(.dark) .bg-surface-container-low,
+  html:not(.dark) .bg-surface-container-low\/95,
+  html:not(.dark) .bg-surface-container-low\/80 { background: #ffffff !important; }
+  html:not(.dark) .bg-surface-container,
+  html:not(.dark) .bg-surface-container\/80,
+  html:not(.dark) .bg-surface-container\/60,
+  html:not(.dark) .bg-surface-container\/50 { background: #f1f5f9 !important; }
+  html:not(.dark) .bg-surface\/80 { background: rgba(255,255,255,0.9) !important; }
+  html:not(.dark) .text-on-surface { color: #0f172a !important; }
+  html:not(.dark) .text-on-surface-variant { color: #475569 !important; }
+  html:not(.dark) .border-outline-variant\/40,
+  html:not(.dark) .border-outline-variant\/50,
+  html:not(.dark) .border-outline-variant\/30 { border-color: rgba(15,23,42,0.12) !important; }
+  html:not(.dark) .md-content h3, html:not(.dark) .md-content h4 { color: #4f46e5; }
+  html:not(.dark) .md-content a { color: #059669; }
+</style>
 </head>
-<body>
-<div class="shell">
+<body class="bg-surface-container-lowest text-on-surface font-sans antialiased selection:bg-primary/30 selection:text-on-surface overflow-x-hidden">
 
-  <!-- LEFT SIDEBAR -->
-  <aside class="sidebar" id="sidebar">
-    <div class="sb-header">
-      <div class="profile-row">
-        <img src="static/avatar.png" alt="VÃµ Duy BÃ¬nh" class="avatar" onerror="this.style.display='none'">
-        <div class="profile-text">
-          <div class="name-line">
-            <strong>VÃµ Duy BÃ¬nh</strong>
-            <span class="badge-live">Available</span>
-          </div>
-          <span class="role-sub">PM Â· BA/PO Â· Full-Stack &amp; AI</span>
+<!-- Mobile Sidebar Backdrop -->
+<div class="fixed inset-0 bg-surface-container-lowest/80 backdrop-blur-sm z-30 hidden lg:hidden" id="sidebar-backdrop" onclick="toggleSidebar()"></div>
+
+<!-- Left Persistent Sidebar -->
+<aside class="fixed left-0 top-0 h-[100dvh] w-[280px] flex flex-col justify-between p-4 z-40 border-r border-outline-variant/40 bg-surface-container-low transition-transform duration-300 -translate-x-full lg:translate-x-0" id="side-nav">
+  <div class="flex flex-col gap-4 overflow-y-auto no-scrollbar">
+    <!-- Executive Profile Card -->
+    <div class="flex items-center gap-3 p-2.5 rounded-xl bg-surface-container/60 border border-outline-variant/30">
+      <div class="relative shrink-0">
+        <img alt="Võ Duy Bình (coDY)" class="w-11 h-11 rounded-full object-cover object-top border border-outline-variant/50" src="static/avatar.png" onerror="this.style.display='none'"/>
+        <span class="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-secondary border-2 border-surface-container-low"></span>
+      </div>
+      <div class="min-w-0 flex-1">
+        <h2 class="font-display font-semibold text-[15px] text-on-surface truncate">Võ Duy Bình (coDY)</h2>
+        <p class="text-[11.5px] text-on-surface-variant truncate">PM · BA/PO · Full-Stack &amp; AI</p>
+        <div class="mt-1 inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-secondary/10 border border-secondary/20">
+          <span class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span>
+          <span class="text-[10.5px] font-semibold text-secondary">Available</span>
         </div>
       </div>
-      <button class="btn-primary-full" onclick="newSession()">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>
-        Cuá»™c trÃ² chuyá»‡n má»›i
+    </div>
+
+    <!-- Primary "+ New Chat" CTA -->
+    <button class="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-fixed text-[13px] font-semibold shadow-lg shadow-primary-container/20 hover:opacity-95 transition-all active:scale-[0.98]" onclick="newSession()">
+      <span class="material-symbols-outlined text-[18px]">add</span>
+      <span>Cuộc trò chuyện mới</span>
+    </button>
+
+    <!-- Primary Navigation Tabs -->
+    <nav aria-label="Sidebar Navigation" class="flex flex-col gap-1">
+      <button class="nav-tab active w-full flex items-center gap-3 px-3 py-2.5 rounded-lg border-l-2 border-primary text-primary text-[13px] font-medium bg-surface-container/70 transition-all" data-view="chat" onclick="switchView('chat')">
+        <span class="material-symbols-outlined text-[20px]">smart_toy</span>
+        <span>AI Assistant</span>
+      </button>
+      <button class="nav-tab w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant text-[13px] font-medium hover:bg-surface-container hover:text-on-surface transition-all" data-view="profile" onclick="switchView('profile')">
+        <span class="material-symbols-outlined text-[20px]">work_history</span>
+        <span>Experience &amp; Projects</span>
+      </button>
+      <button class="nav-tab w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant text-[13px] font-medium hover:bg-surface-container hover:text-on-surface transition-all" data-view="plugins" onclick="switchView('plugins')">
+        <span class="material-symbols-outlined text-[20px]">extension</span>
+        <span>Plugins &amp; Knowledge</span>
+      </button>
+    </nav>
+
+    <!-- Recent Chat Sessions -->
+    <div class="flex flex-col gap-1 pt-2 border-t border-outline-variant/30">
+      <span class="px-3 text-[11px] font-semibold text-outline uppercase tracking-wider">Recent Sessions</span>
+      <div class="flex flex-col gap-1 max-h-44 overflow-y-auto no-scrollbar" id="session-list"></div>
+    </div>
+  </div>
+
+  <!-- Bottom Section -->
+  <div class="flex flex-col gap-3 pt-3 border-t border-outline-variant/30">
+    <div class="grid grid-cols-3 gap-1.5 p-2 rounded-lg bg-surface-container/50 border border-outline-variant/30 text-center">
+      <div>
+        <div class="text-[13px] text-on-surface font-semibold" id="stat-chunks">—</div>
+        <div class="text-[10.5px] text-outline">Chunks</div>
+      </div>
+      <div class="border-x border-outline-variant/30">
+        <div class="text-[13px] text-on-surface font-semibold" id="stat-vocab">—</div>
+        <div class="text-[10.5px] text-outline">Terms</div>
+      </div>
+      <div>
+        <div class="text-[13px] text-secondary font-semibold" id="stat-plugins">8</div>
+        <div class="text-[10.5px] text-outline">Plugins</div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-2 gap-1.5 text-[11.5px]">
+      <a class="text-center py-1.5 rounded-lg bg-surface-container/50 border border-outline-variant/30 text-on-surface-variant hover:text-on-surface" href="https://www.voduybinh272005.me/" target="_blank" rel="noopener">Portfolio ↗</a>
+      <a class="text-center py-1.5 rounded-lg bg-surface-container/50 border border-outline-variant/30 text-on-surface-variant hover:text-on-surface" href="https://dybinh2k5.github.io/CV-IT-/" target="_blank" rel="noopener">CV Hub ↗</a>
+    </div>
+
+    <div class="flex items-center justify-between gap-1">
+      <button class="flex-1 flex items-center justify-center gap-1 py-2 px-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface text-[12px] font-medium transition-all" onclick="exportChat('md')">
+        <span class="material-symbols-outlined text-[16px]">download</span>
+        <span>Export</span>
+      </button>
+      <button class="flex-1 flex items-center justify-center gap-1 py-2 px-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface text-[12px] font-medium transition-all" onclick="openModal('settings-modal')">
+        <span class="material-symbols-outlined text-[16px]">settings</span>
+        <span>Settings</span>
+      </button>
+      <button class="flex items-center justify-center p-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-red-400 text-[12px] transition-all" onclick="clearCurrentSession()" title="Xóa lịch sử">
+        <span class="material-symbols-outlined text-[16px]">delete</span>
       </button>
     </div>
+  </div>
+</aside>
 
-    <div class="sb-section">
-      <div class="sb-label">Cháº¿ Ä‘á»™ xem</div>
-      <div class="view-nav">
-        <button class="view-btn active" data-view="chat" onclick="switchView('chat')">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-          Trá»£ lÃ½ AI
-        </button>
-        <button class="view-btn" data-view="profile" onclick="switchView('profile')">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
-          Há»“ sÆ¡ &amp; Dá»± Ã¡n
-        </button>
-        <button class="view-btn" data-view="plugins" onclick="switchView('plugins')">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v6m0 8v6M4.93 4.93l4.24 4.24m5.66 5.66 4.24 4.24M2 12h6m8 0h6"/></svg>
-          Plugins &amp; Tri thá»©c
-        </button>
+<!-- Main Workspace -->
+<div class="lg:pl-[280px] min-h-[100dvh] flex flex-col bg-surface-container-lowest">
+  <!-- TopNavBar -->
+  <header class="sticky top-0 z-20 flex items-center justify-between w-full px-4 md:px-6 py-3 bg-surface/80 backdrop-blur-md border-b border-outline-variant/30">
+    <div class="flex items-center gap-3">
+      <button class="lg:hidden p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface" onclick="toggleSidebar()">
+        <span class="material-symbols-outlined text-[22px]">menu</span>
+      </button>
+      <div class="flex items-center gap-2">
+        <div class="w-7 h-7 rounded-lg bg-gradient-to-br from-primary-container to-secondary-container flex items-center justify-center text-on-primary-fixed font-display font-bold text-[15px]">c</div>
+        <span class="font-display font-bold text-[15px] text-on-surface tracking-tight">coDY AI</span>
       </div>
+      <nav class="hidden md:flex items-center gap-5 ml-5">
+        <button class="top-tab border-b-2 border-primary text-primary pb-1 text-[12.5px] font-medium" data-view="chat" onclick="switchView('chat')">AI Assistant</button>
+        <button class="top-tab text-on-surface-variant hover:text-on-surface pb-1 text-[12.5px] font-medium" data-view="profile" onclick="switchView('profile')">Portfolio</button>
+        <button class="top-tab text-on-surface-variant hover:text-on-surface pb-1 text-[12.5px] font-medium" data-view="plugins" onclick="switchView('plugins')">Knowledge &amp; Plugins</button>
+      </nav>
     </div>
-
-    <div class="sb-section sb-sessions">
-      <div class="sb-label">Lá»‹ch sá»­ há»™i thoáº¡i</div>
-      <div class="session-list" id="session-list"></div>
-    </div>
-
-    <div class="sb-section">
-      <div class="metrics-row">
-        <div class="metric"><strong id="stat-chunks">â€”</strong><span>Chunks</span></div>
-        <div class="metric"><strong id="stat-vocab">â€”</strong><span>Terms</span></div>
-        <div class="metric"><strong id="stat-plugins">8</strong><span>Plugins</span></div>
+    <div class="flex items-center gap-2">
+      <div class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container border border-outline-variant/40">
+        <span class="w-2 h-2 rounded-full bg-secondary"></span>
+        <span class="text-[11px] font-semibold text-on-surface-variant" id="mode-badge">Hybrid RAG</span>
       </div>
+      <button class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-surface-container hover:bg-surface-container-high border border-outline-variant/40 text-on-surface-variant hover:text-on-surface text-[11px] font-semibold transition-all" onclick="openCommandModal()">
+        <span class="material-symbols-outlined text-[14px]">search</span>
+        <span>Ctrl+K</span>
+      </button>
+      <button aria-label="Toggle theme" class="p-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" onclick="toggleTheme()">
+        <span class="material-symbols-outlined text-[20px]" id="theme-icon">dark_mode</span>
+      </button>
     </div>
+  </header>
 
-    <div class="sb-footer">
-      <div class="ext-links">
-        <a href="https://www.voduybinh272005.me/" target="_blank" rel="noopener">Portfolio</a>
-        <a href="https://dybinh2k5.github.io/CV-IT-/" target="_blank" rel="noopener">CV Hub</a>
-        <a href="https://github.com/DYBInh2k5" target="_blank" rel="noopener">GitHub</a>
-        <a href="mailto:binhvo20055@gmail.com">Email</a>
-      </div>
-      <div class="sb-actions">
-        <button class="btn-subtle" onclick="openModal('settings-modal')">CÃ i Ä‘áº·t AI</button>
-        <button class="btn-subtle" onclick="exportChat('md')">Xuáº¥t .md</button>
-        <button class="btn-subtle danger" onclick="clearCurrentSession()">XÃ³a</button>
-      </div>
-    </div>
-  </aside>
+  <!-- VIEW 1: AI CHAT -->
+  <main class="view-pane flex-1 flex flex-col justify-between max-w-[820px] w-full mx-auto px-4 md:px-6 pt-4 pb-5" id="view-chat">
+    <div class="flex-1 flex flex-col gap-5 py-2" id="messages"></div>
 
-  <!-- MAIN WORKSPACE -->
-  <main class="main">
-    <header class="topbar">
-      <div class="tb-left">
-        <button class="icon-btn" onclick="toggleSidebar()" title="ÄÃ³ng/má»Ÿ menu">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    <!-- Floating Message Composer -->
+    <div class="sticky bottom-3 z-10 mt-4 pt-2 bg-gradient-to-t from-surface-container-lowest via-surface-container-lowest/90 to-transparent">
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2" id="chips-bar"></div>
+      <div class="relative flex items-end gap-2 p-2 rounded-xl bg-surface-container-low/95 backdrop-blur-md border border-outline-variant/50 focus-within:border-primary/70 shadow-2xl transition-all">
+        <button class="p-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all shrink-0" id="voice-btn" onclick="toggleVoiceInput()" title="Nhập giọng nói" type="button">
+          <span class="material-symbols-outlined text-[20px]">mic</span>
         </button>
-        <div class="tb-tabs">
-          <button class="tb-tab active" data-view="chat" onclick="switchView('chat')">Chat</button>
-          <button class="tb-tab" data-view="profile" onclick="switchView('profile')">Há»“ sÆ¡ &amp; Dá»± Ã¡n</button>
-          <button class="tb-tab" data-view="plugins" onclick="switchView('plugins')">Plugins</button>
-        </div>
-        <span class="mode-pill" id="mode-badge">Hybrid RAG</span>
-      </div>
-      <div class="tb-right">
-        <button class="kbd-btn" onclick="openCommandPalette()" title="Báº£ng lá»‡nh (Ctrl+K)">
-          <span>TÃ¬m lá»‡nh</span><kbd>Ctrl K</kbd>
+        <textarea class="w-full bg-transparent border-0 focus:ring-0 text-on-surface placeholder:text-outline text-[14px] resize-none py-2 max-h-32" id="user-input" placeholder="Hỏi coDY AI về kinh nghiệm, dự án, kỹ năng của Võ Duy Bình..." rows="1" onkeydown="handleKey(event)" oninput="autoResize(this)"></textarea>
+        <button class="p-2.5 rounded-lg bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-fixed hover:opacity-95 transition-all active:scale-[0.96] shrink-0 shadow-md shadow-primary-container/20" id="send-btn" onclick="sendMsg()" title="Gửi" type="button">
+          <span class="material-symbols-outlined text-[18px]">arrow_upward</span>
         </button>
-        <button class="icon-btn" onclick="toggleTheme()" id="theme-btn" title="Äá»•i giao diá»‡n">ðŸŒ™</button>
       </div>
-    </header>
-
-    <!-- VIEW 1: CHAT -->
-    <section class="view-pane active" id="view-chat">
-      <div class="chat-scroll" id="messages"></div>
-
-      <div class="composer-area">
-        <div class="quick-strip" id="chips-bar"></div>
-        <div class="composer-box">
-          <button class="icon-btn borderless" id="voice-btn" onclick="toggleVoiceInput()" title="Nháº­p giá»ng nÃ³i">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg>
-          </button>
-          <textarea id="user-input" rows="1" placeholder="Há»i vá» kinh nghiá»‡m, dá»± Ã¡n, ká»¹ nÄƒng cá»§a VÃµ Duy BÃ¬nh hoáº·c gÃµ /help..."
-            onkeydown="handleKey(event)" oninput="autoResize(this)"></textarea>
-          <button class="send-btn" id="send-btn" onclick="sendMsg()" title="Gá»­i">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- VIEW 2: PROFILE & PROJECTS -->
-    <section class="view-pane" id="view-profile">
-      <div class="page-container">
-        <div class="profile-hero">
-          <img src="static/avatar.png" alt="VÃµ Duy BÃ¬nh" class="hero-pic" onerror="this.style.display='none'">
-          <div>
-            <h2>VÃµ Duy BÃ¬nh (coDY)</h2>
-            <p class="hero-sub">IT Project Manager Â· Business Analyst / Product Owner Â· Full-Stack &amp; Flutter Developer Â· AI Automation</p>
-            <div class="hero-tags">
-              <span>ÄH Hoa Sen Â· GPA 3.2/4.0</span>
-              <span>IELTS 6.0 Â· MOS</span>
-              <span>TP. Há»“ ChÃ­ Minh</span>
-              <span>+84 981 316 779</span>
-            </div>
-          </div>
-        </div>
-
-        <h3 class="sec-heading">Kinh nghiá»‡m lÃ m viá»‡c</h3>
-        <div class="timeline-grid">
-          <div class="card-item">
-            <div class="card-top"><strong>IT Project Manager Â· BA/PO</strong><span>08/2026 â€“ 12/2026</span></div>
-            <div class="card-org">Reputyze Asia Â· Client: Menas Group</div>
-            <p>Quáº£n lÃ½ triá»ƒn khai CRM, HRM, ERP, POS &amp; SaaS; viáº¿t BRD/PRD/SRS, User Stories, MoSCoW/RICE; Ä‘iá»u phá»‘i Agile/Scrum, UAT, Go-live &amp; Hypercare.</p>
-          </div>
-          <div class="card-item">
-            <div class="card-top"><strong>AI Automation &amp; Video Support</strong><span>07/2025 â€“ 09/2025</span></div>
-            <div class="card-org">ViewfinderMedia Â· HCMC</div>
-            <p>XÃ¢y dá»±ng n8n pipelines tá»± Ä‘á»™ng hÃ³a phÃ¢n phá»‘i ná»™i dung; tÃ­ch há»£p AI auto-subtitle, speech-to-text, Cursor &amp; Copilot.</p>
-          </div>
-          <div class="card-item">
-            <div class="card-top"><strong>Data Analyst Intern</strong><span>03/2025 â€“ 05/2025</span></div>
-            <div class="card-org">FBNC Â· HCMC</div>
-            <p>PhÃ¢n tÃ­ch hÃ nh vi mua sáº¯m khÃ¡ch hÃ ng, lÃ m sáº¡ch dá»¯ liá»‡u báº±ng Excel nÃ¢ng cao &amp; SQL, xÃ¢y dá»±ng dashboard Ä‘á» xuáº¥t tá»‘i Æ°u chuyá»ƒn Ä‘á»•i.</p>
-          </div>
-          <div class="card-item">
-            <div class="card-top"><strong>Mobile App Developer (Flutter)</strong><span>01/2025 â€“ 02/2025</span></div>
-            <div class="card-org">Inkdev Viá»‡t Nam Â· HCMC</div>
-            <p>PhÃ¡t triá»ƒn á»©ng dá»¥ng lá»‹ch &amp; quáº£n lÃ½ cÃ´ng viá»‡c báº±ng Flutter, state management, tÃ­ch há»£p REST API &amp; kiá»ƒm thá»­ Android/iOS.</p>
-          </div>
-          <div class="card-item">
-            <div class="card-top"><strong>Front-end Developer Intern</strong><span>03/2024 â€“ 08/2024</span></div>
-            <div class="card-org">Microsoft for Startups Program</div>
-            <p>XÃ¢y dá»±ng giao diá»‡n responsive vá»›i React/JS; lÃ m viá»‡c theo quy trÃ¬nh Agile trong há»‡ sinh thÃ¡i Azure, M365, GitHub.</p>
-          </div>
-          <div class="card-item">
-            <div class="card-top"><strong>IT Helpdesk (Outsourced)</strong><span>10/2023 â€“ 12/2023</span></div>
-            <div class="card-org">TrÆ°á»ng Quá»‘c táº¿ táº¡i TP.HCM</div>
-            <p>Há»— trá»£ ká»¹ thuáº­t on-site pháº§n cá»©ng, pháº§n má»m, máº¡ng LAN/WAN/WiFi vÃ  xá»­ lÃ½ ticket Ä‘Ãºng SLA.</p>
-          </div>
-        </div>
-
-        <h3 class="sec-heading">Dá»± Ã¡n tiÃªu biá»ƒu</h3>
-        <div class="projects-grid">
-          <a class="proj-card" href="https://htqllh-frontend.vercel.app" target="_blank" rel="noopener">
-            <strong>Há»‡ thá»‘ng Quáº£n lÃ½ TrÆ°á»ng há»c (HTQLLH)</strong>
-            <p>React, Tailwind, Node.js, Express, Neon PostgreSQL, VietQR. Äang váº­n hÃ nh thá»±c táº¿ táº¡i trÆ°á»ng.</p>
-            <span class="proj-link">htqllh-frontend.vercel.app â†—</span>
-          </a>
-          <a class="proj-card" href="https://docu-mind-ai-one.vercel.app" target="_blank" rel="noopener">
-            <strong>DocuMind AI</strong>
-            <p>Next.js 14, TypeScript, Supabase, Pinecone, OpenAI. Ná»n táº£ng phÃ¢n tÃ­ch &amp; há»i Ä‘Ã¡p tÃ i liá»‡u RAG.</p>
-            <span class="proj-link">docu-mind-ai-one.vercel.app â†—</span>
-          </a>
-          <a class="proj-card" href="https://shopgenius-ai.netlify.app" target="_blank" rel="noopener">
-            <strong>ShopGenius AI</strong>
-            <p>TypeScript, AI, E-commerce. á»¨ng dá»¥ng thÆ°Æ¡ng máº¡i Ä‘iá»‡n tá»­ tÃ­ch há»£p AI trÃªn Netlify.</p>
-            <span class="proj-link">shopgenius-ai.netlify.app â†—</span>
-          </a>
-          <a class="proj-card" href="https://github.com/DYBInh2k5/BTS-Digital-Twin" target="_blank" rel="noopener">
-            <strong>Vittel AI RACE 2026 (3 Challenges)</strong>
-            <p>Python, Deep Learning, LLM Inference Optimization, Computer Vision, Medical Knowledge Graph.</p>
-            <span class="proj-link">github.com/DYBInh2k5 â†—</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- VIEW 3: PLUGINS & KNOWLEDGE -->
-    <section class="view-pane" id="view-plugins">
-      <div class="page-container">
-        <div class="sec-header-row">
-          <div>
-            <h3 class="sec-heading" style="margin:0">Plugins &amp; Lá»‡nh nhanh</h3>
-            <p class="hero-sub">Báº¥m vÃ o tá»«ng plugin Ä‘á»ƒ cháº¡y thá»­ trá»±c tiáº¿p trong Chat.</p>
-          </div>
-          <button class="btn-primary-sm" onclick="openModal('knowledge-modal')">+ ThÃªm tri thá»©c (.md)</button>
-        </div>
-        <div class="plugins-grid" id="plugins-view-grid"></div>
-      </div>
-    </section>
+      <p class="text-center mt-1.5 text-[11px] text-outline">
+        coDY AI · Hybrid BM25 + Gemini RAG · Enter gửi · Shift+Enter xuống dòng
+      </p>
+    </div>
   </main>
+
+  <!-- VIEW 2: PORTFOLIO & EXPERIENCE -->
+  <section class="view-pane hidden flex-1 max-w-[920px] w-full mx-auto px-4 md:px-6 py-8" id="view-profile">
+    <div class="p-6 rounded-2xl bg-surface-container-low border border-outline-variant/40 flex flex-col sm:flex-row items-center gap-5 mb-8">
+      <img src="static/avatar.png" alt="Võ Duy Bình" class="w-20 h-20 rounded-2xl object-cover object-top border border-outline-variant/50" onerror="this.style.display='none'"/>
+      <div class="text-center sm:text-left">
+        <h2 class="font-display font-bold text-2xl text-on-surface">Võ Duy Bình (coDY)</h2>
+        <p class="text-on-surface-variant text-[13.5px] mt-1">IT Project Manager · Business Analyst / Product Owner · Full-Stack &amp; Flutter Developer · AI Automation</p>
+        <div class="flex flex-wrap justify-center sm:justify-start gap-2 mt-3 text-[11.5px]">
+          <span class="px-2.5 py-1 rounded-md bg-surface-container border border-outline-variant/40">ĐH Hoa Sen · GPA 3.2/4.0</span>
+          <span class="px-2.5 py-1 rounded-md bg-surface-container border border-outline-variant/40">IELTS 6.0 · MOS</span>
+          <span class="px-2.5 py-1 rounded-md bg-surface-container border border-outline-variant/40">+84 981 316 779</span>
+          <a href="mailto:binhvo20055@gmail.com" class="px-2.5 py-1 rounded-md bg-primary/10 border border-primary/30 text-primary">binhvo20055@gmail.com</a>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="font-display font-semibold text-lg text-on-surface mb-4">Kinh nghiệm làm việc</h3>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+      <div class="p-4 rounded-xl bg-surface-container-low border border-outline-variant/40">
+        <div class="flex justify-between items-baseline gap-2"><strong class="text-on-surface">IT Project Manager · BA/PO</strong><span class="text-[11px] text-outline">08/2026 – 12/2026</span></div>
+        <div class="text-[12px] text-secondary font-medium mt-0.5">Reputyze Asia · Client: Menas Group</div>
+        <p class="text-[13px] text-on-surface-variant mt-2 leading-relaxed">Quản lý triển khai CRM, HRM, ERP, POS &amp; SaaS; viết BRD/PRD/SRS, User Stories, MoSCoW/RICE; điều phối Agile/Scrum, UAT, Go-live &amp; Hypercare.</p>
+      </div>
+      <div class="p-4 rounded-xl bg-surface-container-low border border-outline-variant/40">
+        <div class="flex justify-between items-baseline gap-2"><strong class="text-on-surface">AI Automation &amp; Video Support</strong><span class="text-[11px] text-outline">07/2025 – 09/2025</span></div>
+        <div class="text-[12px] text-secondary font-medium mt-0.5">ViewfinderMedia · HCMC</div>
+        <p class="text-[13px] text-on-surface-variant mt-2 leading-relaxed">Xây dựng n8n pipelines phân phối nội dung; tích hợp AI auto-subtitle, speech-to-text, Cursor &amp; Copilot vào sản xuất.</p>
+      </div>
+      <div class="p-4 rounded-xl bg-surface-container-low border border-outline-variant/40">
+        <div class="flex justify-between items-baseline gap-2"><strong class="text-on-surface">Data Analyst Intern</strong><span class="text-[11px] text-outline">03/2025 – 05/2025</span></div>
+        <div class="text-[12px] text-secondary font-medium mt-0.5">FBNC · HCMC</div>
+        <p class="text-[13px] text-on-surface-variant mt-2 leading-relaxed">Phân tích hành vi mua sắm, làm sạch dữ liệu bằng Excel Pivot/VLOOKUP/SUMIFS &amp; SQL, xây dựng dashboard đề xuất tối ưu chuyển đổi.</p>
+      </div>
+      <div class="p-4 rounded-xl bg-surface-container-low border border-outline-variant/40">
+        <div class="flex justify-between items-baseline gap-2"><strong class="text-on-surface">Mobile App Developer (Flutter)</strong><span class="text-[11px] text-outline">01/2025 – 02/2025</span></div>
+        <div class="text-[12px] text-secondary font-medium mt-0.5">Inkdev Việt Nam · HCMC</div>
+        <p class="text-[13px] text-on-surface-variant mt-2 leading-relaxed">Phát triển ứng dụng lịch &amp; quản lý công việc bằng Flutter, state management, tích hợp REST API &amp; test Android/iOS.</p>
+      </div>
+      <div class="p-4 rounded-xl bg-surface-container-low border border-outline-variant/40">
+        <div class="flex justify-between items-baseline gap-2"><strong class="text-on-surface">Front-end Developer Intern</strong><span class="text-[11px] text-outline">03/2024 – 08/2024</span></div>
+        <div class="text-[12px] text-secondary font-medium mt-0.5">Microsoft for Startups Program</div>
+        <p class="text-[13px] text-on-surface-variant mt-2 leading-relaxed">Xây dựng giao diện web responsive với React/JS; làm việc theo chuẩn Agile trong hệ sinh thái Azure, M365, GitHub.</p>
+      </div>
+      <div class="p-4 rounded-xl bg-surface-container-low border border-outline-variant/40">
+        <div class="flex justify-between items-baseline gap-2"><strong class="text-on-surface">IT Helpdesk (Outsourced)</strong><span class="text-[11px] text-outline">10/2023 – 12/2023</span></div>
+        <div class="text-[12px] text-secondary font-medium mt-0.5">Trường Quốc tế tại TP.HCM</div>
+        <p class="text-[13px] text-on-surface-variant mt-2 leading-relaxed">Hỗ trợ kỹ thuật on-site phần cứng, phần mềm, mạng LAN/WAN/WiFi và xử lý ticket đúng SLA.</p>
+      </div>
+    </div>
+
+    <h3 class="font-display font-semibold text-lg text-on-surface mb-4">Dự án tiêu biểu</h3>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <a class="p-4 rounded-xl bg-surface-container-low border border-outline-variant/40 hover:border-primary/50 transition-all block" href="https://htqllh-frontend.vercel.app" target="_blank" rel="noopener">
+        <strong class="text-on-surface">Hệ thống Quản lý Trường học (HTQLLH)</strong>
+        <p class="text-[13px] text-on-surface-variant mt-1.5">React, Tailwind, Node.js, Express, Neon PostgreSQL, VietQR. Đang vận hành thực tế tại trường.</p>
+        <span class="inline-block mt-2 text-[12px] text-secondary">htqllh-frontend.vercel.app ↗</span>
+      </a>
+      <a class="p-4 rounded-xl bg-surface-container-low border border-outline-variant/40 hover:border-secondary/50 transition-all block" href="https://docu-mind-ai-one.vercel.app" target="_blank" rel="noopener">
+        <strong class="text-on-surface">DocuMind AI</strong>
+        <p class="text-[13px] text-on-surface-variant mt-1.5">Next.js 14, TypeScript, Supabase, Pinecone, OpenAI. Nền tảng phân tích &amp; hỏi đáp tài liệu RAG.</p>
+        <span class="inline-block mt-2 text-[12px] text-secondary">docu-mind-ai-one.vercel.app ↗</span>
+      </a>
+      <a class="p-4 rounded-xl bg-surface-container-low border border-outline-variant/40 hover:border-primary/50 transition-all block" href="https://shopgenius-ai.netlify.app" target="_blank" rel="noopener">
+        <strong class="text-on-surface">ShopGenius AI</strong>
+        <p class="text-[13px] text-on-surface-variant mt-1.5">TypeScript, AI, E-commerce. Ứng dụng thương mại điện tử tích hợp AI trên Netlify.</p>
+        <span class="inline-block mt-2 text-[12px] text-secondary">shopgenius-ai.netlify.app ↗</span>
+      </a>
+      <a class="p-4 rounded-xl bg-surface-container-low border border-outline-variant/40 hover:border-tertiary/50 transition-all block" href="https://github.com/DYBInh2k5/BTS-Digital-Twin" target="_blank" rel="noopener">
+        <strong class="text-on-surface">Vittel AI RACE 2026 (3 Challenges)</strong>
+        <p class="text-[13px] text-on-surface-variant mt-1.5">Python, Deep Learning, LLM Inference Optimization, Computer Vision, Medical Knowledge Graph.</p>
+        <span class="inline-block mt-2 text-[12px] text-secondary">github.com/DYBInh2k5 ↗</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- VIEW 3: PLUGINS & KNOWLEDGE -->
+  <section class="view-pane hidden flex-1 max-w-[920px] w-full mx-auto px-4 md:px-6 py-8" id="view-plugins">
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+      <div>
+        <h3 class="font-display font-semibold text-lg text-on-surface">Plugins &amp; Lệnh nhanh</h3>
+        <p class="text-[13px] text-on-surface-variant">Bấm vào từng plugin để chạy thử trực tiếp trong Chat.</p>
+      </div>
+      <button class="py-2 px-3.5 rounded-lg bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-fixed text-[12.5px] font-semibold" onclick="openModal('knowledge-modal')">+ Thêm tri thức (.md)</button>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="plugins-view-grid"></div>
+  </section>
 </div>
 
-<!-- COMMAND PALETTE -->
-<div class="modal-backdrop" id="cmd-modal" onclick="closeModalOnBackdrop(event, 'cmd-modal')">
-  <div class="cmd-card">
-    <input type="text" id="cmd-search" placeholder="GÃµ lá»‡nh hoáº·c tÃ¬m kiáº¿m (vd: cv, projects, graph, theme)..." oninput="filterCommands(this.value)">
-    <div class="cmd-list" id="cmd-list"></div>
+<!-- Command Palette Modal (Ctrl+K) -->
+<div class="fixed inset-0 z-50 hidden items-center justify-center bg-surface-container-lowest/80 backdrop-blur-sm p-4" id="command-modal" onclick="closeCommandModal(event)">
+  <div class="w-full max-w-lg rounded-xl bg-surface-container-low border border-outline-variant/50 shadow-2xl overflow-hidden" onclick="event.stopPropagation()">
+    <div class="flex items-center gap-3 px-4 py-3 border-b border-outline-variant/30">
+      <span class="material-symbols-outlined text-[20px] text-primary">search</span>
+      <input class="w-full bg-transparent border-0 focus:ring-0 text-on-surface placeholder:text-outline text-[14px]" id="cmd-search" placeholder="Gõ lệnh hoặc tìm kiếm (vd: cv, projects, graph, theme)..." oninput="filterCommands(this.value)" type="text"/>
+      <button class="px-2 py-0.5 rounded bg-surface-container text-outline text-[11px] font-semibold" onclick="closeCommandModal()">ESC</button>
+    </div>
+    <div class="p-2 flex flex-col gap-1 max-h-80 overflow-y-auto" id="cmd-list"></div>
   </div>
 </div>
 
-<!-- SETTINGS MODAL -->
-<div class="modal-backdrop" id="settings-modal" onclick="closeModalOnBackdrop(event, 'settings-modal')">
-  <div class="modal-card">
-    <div class="modal-header">
-      <h3>CÃ i Ä‘áº·t AI &amp; Semantic Search</h3>
-      <button class="icon-btn" onclick="closeModal('settings-modal')">âœ•</button>
+<!-- Settings Modal -->
+<div class="fixed inset-0 z-50 hidden items-center justify-center bg-surface-container-lowest/80 backdrop-blur-sm p-4" id="settings-modal" onclick="closeModalOnBackdrop(event, 'settings-modal')">
+  <div class="w-full max-w-md rounded-xl bg-surface-container-low border border-outline-variant/50 shadow-2xl overflow-hidden" onclick="event.stopPropagation()">
+    <div class="flex items-center justify-between px-5 py-3.5 border-b border-outline-variant/30">
+      <h3 class="font-display font-semibold text-[15px] text-on-surface">Cài đặt AI &amp; Semantic Search</h3>
+      <button class="p-1 rounded-lg text-on-surface-variant hover:bg-surface-container" onclick="closeModal('settings-modal')">✕</button>
     </div>
-    <div class="modal-body">
-      <div class="form-group">
-        <label>LLM Provider</label>
-        <select id="llm-provider">
-          <option value="">Offline Hybrid RAG (KhÃ´ng cáº§n API key)</option>
-          <option value="gemini">Google Gemini (KhuyÃªn dÃ¹ng)</option>
+    <div class="p-5 flex flex-col gap-3.5">
+      <div>
+        <label class="block text-[12px] font-semibold text-on-surface-variant mb-1">LLM Provider</label>
+        <select class="w-full rounded-lg bg-surface-container border border-outline-variant/50 text-on-surface text-[13px] p-2" id="llm-provider">
+          <option value="">Offline Hybrid RAG (Không cần API key)</option>
+          <option value="gemini">Google Gemini (Khuyên dùng)</option>
           <option value="openai">OpenAI GPT</option>
           <option value="groq">Groq (Llama 3.3)</option>
           <option value="ollama">Ollama (Local)</option>
         </select>
       </div>
-      <div class="form-group">
-        <label>API Key (lÆ°u cá»¥c bá»™ trÃªn trÃ¬nh duyá»‡t)</label>
-        <input type="password" id="llm-key" placeholder="Nháº­p API Key hoáº·c dÃ¹ng .env server">
+      <div>
+        <label class="block text-[12px] font-semibold text-on-surface-variant mb-1">API Key (lưu cục bộ trên trình duyệt)</label>
+        <input class="w-full rounded-lg bg-surface-container border border-outline-variant/50 text-on-surface text-[13px] p-2" id="llm-key" placeholder="Nhập API Key hoặc dùng .env server" type="password"/>
       </div>
-      <div class="form-group">
-        <label>Model (tÃ¹y chá»n)</label>
-        <input type="text" id="llm-model" placeholder="gemini-3.5-flash-lite, gemini-3.8-flash, gpt-4o-mini">
+      <div>
+        <label class="block text-[12px] font-semibold text-on-surface-variant mb-1">Model (tùy chọn)</label>
+        <input class="w-full rounded-lg bg-surface-container border border-outline-variant/50 text-on-surface text-[13px] p-2" id="llm-model" placeholder="gemini-3.5-flash-lite, gemini-3.8-flash" type="text"/>
       </div>
-      <div class="btn-row">
-        <button class="btn-primary-full" onclick="saveSettings()">LÆ°u cÃ i Ä‘áº·t</button>
-        <button class="btn-subtle" onclick="triggerEmbed()">Táº¡o Gemini Embeddings</button>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- KNOWLEDGE MODAL -->
-<div class="modal-backdrop" id="knowledge-modal" onclick="closeModalOnBackdrop(event, 'knowledge-modal')">
-  <div class="modal-card">
-    <div class="modal-header">
-      <h3>Quáº£n lÃ½ Tri thá»©c (data/*.md)</h3>
-      <button class="icon-btn" onclick="closeModal('knowledge-modal')">âœ•</button>
-    </div>
-    <div class="modal-body">
-      <div class="form-group">
-        <label>TÃªn file Markdown</label>
-        <input type="text" id="kb-filename" placeholder="vd: projects_2027.md">
-      </div>
-      <div class="form-group">
-        <label>Ná»™i dung Markdown</label>
-        <textarea id="kb-content" rows="7" placeholder="## Dá»± Ã¡n má»›i&#10;- MÃ´ táº£..."></textarea>
-      </div>
-      <div class="btn-row">
-        <button class="btn-primary-full" onclick="uploadKnowledge()">LÆ°u &amp; Re-index</button>
-        <button class="btn-subtle" onclick="reindexKnowledge()">Re-index toÃ n bá»™</button>
+      <div class="flex gap-2 pt-1">
+        <button class="flex-1 py-2 px-3 rounded-lg bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-fixed text-[13px] font-semibold" onclick="saveSettings()">Lưu cài đặt</button>
+        <button class="flex-1 py-2 px-3 rounded-lg bg-surface-container border border-outline-variant/50 text-on-surface text-[12.5px] font-medium" onclick="triggerEmbed()">Tạo Gemini Embeddings</button>
       </div>
     </div>
   </div>
 </div>
 
-<div class="toast" id="toast"></div>
+<!-- Knowledge Modal -->
+<div class="fixed inset-0 z-50 hidden items-center justify-center bg-surface-container-lowest/80 backdrop-blur-sm p-4" id="knowledge-modal" onclick="closeModalOnBackdrop(event, 'knowledge-modal')">
+  <div class="w-full max-w-md rounded-xl bg-surface-container-low border border-outline-variant/50 shadow-2xl overflow-hidden" onclick="event.stopPropagation()">
+    <div class="flex items-center justify-between px-5 py-3.5 border-b border-outline-variant/30">
+      <h3 class="font-display font-semibold text-[15px] text-on-surface">Quản lý Tri thức (data/*.md)</h3>
+      <button class="p-1 rounded-lg text-on-surface-variant hover:bg-surface-container" onclick="closeModal('knowledge-modal')">✕</button>
+    </div>
+    <div class="p-5 flex flex-col gap-3.5">
+      <div>
+        <label class="block text-[12px] font-semibold text-on-surface-variant mb-1">Tên file Markdown</label>
+        <input class="w-full rounded-lg bg-surface-container border border-outline-variant/50 text-on-surface text-[13px] p-2" id="kb-filename" placeholder="vd: projects_2027.md" type="text"/>
+      </div>
+      <div>
+        <label class="block text-[12px] font-semibold text-on-surface-variant mb-1">Nội dung Markdown</label>
+        <textarea class="w-full rounded-lg bg-surface-container border border-outline-variant/50 text-on-surface text-[13px] p-2" id="kb-content" placeholder="## Dự án mới&#10;- Mô tả..." rows="6"></textarea>
+      </div>
+      <div class="flex gap-2 pt-1">
+        <button class="flex-1 py-2 px-3 rounded-lg bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-fixed text-[13px] font-semibold" onclick="uploadKnowledge()">Lưu &amp; Re-index</button>
+        <button class="flex-1 py-2 px-3 rounded-lg bg-surface-container border border-outline-variant/50 text-on-surface text-[12.5px] font-medium" onclick="reindexKnowledge()">Re-index toàn bộ</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="fixed bottom-6 left-1/2 -translate-x-1/2 translate-y-4 opacity-0 pointer-events-none z-50 px-4 py-2 rounded-full bg-surface-container-high border border-outline-variant/50 text-on-surface text-[12.5px] shadow-xl transition-all duration-300" id="toast"></div>
+
 <script src="static/knowledge-bundle.js"></script>
 <script src="static/app.js"></script>
 </body>
 </html>
-

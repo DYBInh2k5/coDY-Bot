@@ -1,9 +1,8 @@
 // ===== STATE =====
-const STORAGE_KEY = 'cody_sessions_v3';
+const STORAGE_KEY = 'cody_sessions_v4';
 const SETTINGS_KEY = 'cody_settings_v2';
 
 let isDark = true;
-let sidebarOpen = true;
 let isLoading = false;
 let recognition = null;
 let isRecording = false;
@@ -17,8 +16,13 @@ if (!sessions.length) {
 }
 
 const CHIPS = [
-  'Kinh nghiệm tại Reputyze Asia?', 'Dự án HTQLLH', 'Vittel AI RACE 2026',
-  'Kỹ năng PM & BA?', 'Liên hệ qua đâu?', '/cv', '/projects', '/graph', '/music'
+  { label: '/cv', q: '/cv', color: 'hover:text-primary' },
+  { label: '/projects', q: '/projects', color: 'hover:text-secondary' },
+  { label: '/graph', q: '/graph', color: 'hover:text-primary' },
+  { label: '/music', q: '/music', color: 'hover:text-tertiary' },
+  { label: 'Reputyze Asia?', q: 'Kinh nghiệm tại Reputyze Asia?', color: 'hover:text-primary' },
+  { label: 'Vittel AI RACE?', q: 'Vittel AI RACE 2026', color: 'hover:text-secondary' },
+  { label: 'Liên hệ?', q: 'Liên hệ qua đâu?', color: 'hover:text-primary' }
 ];
 
 const BUILTIN_PLUGINS_FALLBACK = [
@@ -33,17 +37,17 @@ const BUILTIN_PLUGINS_FALLBACK = [
 ];
 
 const COMMANDS = [
-  { label: 'Xem CV Tóm tắt (/cv)', hint: 'Plugin', action: () => runQuickCommand('/cv') },
-  { label: 'Khám phá Dự án (/projects)', hint: 'Plugin', action: () => runQuickCommand('/projects') },
-  { label: 'Knowledge Graph (/graph)', hint: 'Plugin', action: () => runQuickCommand('/graph') },
-  { label: 'Hồ sơ Âm nhạc (/music)', hint: 'Plugin', action: () => runQuickCommand('/music') },
-  { label: 'Thẻ Liên hệ (/contact)', hint: 'Plugin', action: () => runQuickCommand('/contact') },
-  { label: 'Chuyển sang tab Hồ sơ & Dự án', hint: 'View', action: () => switchView('profile') },
-  { label: 'Chuyển sang tab Plugins', hint: 'View', action: () => switchView('plugins') },
-  { label: 'Tạo cuộc trò chuyện mới', hint: 'Action', action: () => newSession() },
-  { label: 'Đổi Dark / Light Mode', hint: 'UI', action: () => toggleTheme() },
-  { label: 'Mở Cài đặt AI & Embeddings', hint: 'Modal', action: () => openModal('settings-modal') },
-  { label: 'Mở Quản lý Tri thức', hint: 'Modal', action: () => openModal('knowledge-modal') }
+  { label: 'View Executive CV', hint: '/cv', icon: 'description', action: () => runQuickCommand('/cv') },
+  { label: 'Explore Key Projects', hint: '/projects', icon: 'deployed_code', action: () => runQuickCommand('/projects') },
+  { label: 'Knowledge Graph Explorer', hint: '/graph', icon: 'hub', action: () => runQuickCommand('/graph') },
+  { label: 'Music Production Profile', hint: '/music', icon: 'music_note', action: () => runQuickCommand('/music') },
+  { label: 'Contact & Social Links', hint: '/contact', icon: 'alternate_email', action: () => runQuickCommand('/contact') },
+  { label: 'Switch to Experience & Projects', hint: 'View', icon: 'work_history', action: () => switchView('profile') },
+  { label: 'Switch to Plugins & Knowledge', hint: 'View', icon: 'extension', action: () => switchView('plugins') },
+  { label: 'New Chat Session', hint: 'Action', icon: 'add', action: () => newSession() },
+  { label: 'Toggle Dark / Light Theme', hint: 'UI', icon: 'dark_mode', action: () => toggleTheme() },
+  { label: 'AI Settings & Gemini Embeddings', hint: 'Modal', icon: 'settings', action: () => openModal('settings-modal') },
+  { label: 'Manage Knowledge Base (.md)', hint: 'Modal', icon: 'menu_book', action: () => openModal('knowledge-modal') }
 ];
 
 // ===== OFFLINE BM25 ENGINE =====
@@ -137,14 +141,47 @@ const OfflineEngine = (() => {
   return { answer, stats: () => ensureIndex() };
 })();
 
-// ===== VIEWS =====
+// ===== NAVIGATION & SIDEBAR =====
+function toggleSidebar() {
+  const sidebar = document.getElementById('side-nav');
+  const backdrop = document.getElementById('sidebar-backdrop');
+  sidebar.classList.toggle('-translate-x-full');
+  backdrop.classList.toggle('hidden');
+}
+
+function closeSidebarMobile() {
+  if (window.innerWidth < 1024) {
+    document.getElementById('side-nav').classList.add('-translate-x-full');
+    document.getElementById('sidebar-backdrop').classList.add('hidden');
+  }
+}
+
 function switchView(viewName) {
-  document.querySelectorAll('.view-pane').forEach(p => p.classList.remove('active'));
-  document.getElementById(`view-${viewName}`)?.classList.add('active');
-  document.querySelectorAll('[data-view]').forEach(btn => {
-    btn.classList.toggle('active', btn.dataset.view === viewName);
+  document.querySelectorAll('.view-pane').forEach(p => {
+    const active = p.id === `view-${viewName}`;
+    p.classList.toggle('hidden', !active);
+    p.classList.toggle('flex', active && viewName === 'chat');
   });
+
+  document.querySelectorAll('.nav-tab').forEach(btn => {
+    const active = btn.dataset.view === viewName;
+    btn.classList.toggle('border-l-2', active);
+    btn.classList.toggle('border-primary', active);
+    btn.classList.toggle('text-primary', active);
+    btn.classList.toggle('bg-surface-container/70', active);
+    btn.classList.toggle('text-on-surface-variant', !active);
+  });
+
+  document.querySelectorAll('.top-tab').forEach(btn => {
+    const active = btn.dataset.view === viewName;
+    btn.classList.toggle('border-b-2', active);
+    btn.classList.toggle('border-primary', active);
+    btn.classList.toggle('text-primary', active);
+    btn.classList.toggle('text-on-surface-variant', !active);
+  });
+
   if (viewName === 'plugins') renderPluginsView();
+  closeSidebarMobile();
 }
 
 function renderPluginsView(plugins = BUILTIN_PLUGINS_FALLBACK) {
@@ -154,12 +191,15 @@ function renderPluginsView(plugins = BUILTIN_PLUGINS_FALLBACK) {
   plugins.forEach(p => {
     const trigger = p.trigger || (p.triggers && p.triggers[0]) || '/help';
     const card = document.createElement('button');
-    card.className = 'plugin-card';
+    card.className = 'text-left p-4 rounded-xl bg-surface-container-low hover:bg-surface-container border border-outline-variant/40 hover:border-primary/50 transition-all flex flex-col gap-1.5';
     card.onclick = () => runQuickCommand(trigger);
     card.innerHTML = `
-      <div class="card-top"><strong>${escapeHtml(p.name)}</strong><span>v${escapeHtml(p.version || '1.0.0')}</span></div>
-      <p>${escapeHtml(p.description || '')}</p>
-      <span class="proj-link">Thử ngay: <code>${escapeHtml(trigger)}</code> →</span>`;
+      <div class="flex justify-between items-center w-full">
+        <strong class="text-on-surface text-[14px]">${escapeHtml(p.name)}</strong>
+        <span class="text-[11px] text-outline">v${escapeHtml(p.version || '1.0.0')}</span>
+      </div>
+      <p class="text-[12.5px] text-on-surface-variant leading-relaxed">${escapeHtml(p.description || '')}</p>
+      <span class="text-[11.5px] text-secondary mt-1 font-mono">Thử ngay: ${escapeHtml(trigger)} →</span>`;
     grid.appendChild(card);
   });
 }
@@ -217,11 +257,16 @@ function renderSessions() {
   const list = document.getElementById('session-list');
   list.innerHTML = '';
   sessions.forEach(s => {
+    const active = s.id === activeSessionId;
     const el = document.createElement('div');
-    el.className = 'session-item' + (s.id === activeSessionId ? ' active' : '');
+    el.className = `group flex items-center justify-between gap-2 px-3 py-2 rounded-lg cursor-pointer transition-all ${active ? 'bg-surface-container text-on-surface font-medium' : 'text-on-surface-variant hover:bg-surface-container hover:text-on-surface'}`;
     el.onclick = () => switchSession(s.id);
-    el.innerHTML = `<span class="session-title">${escapeHtml(s.title)}</span>
-      <button class="session-del" title="Xóa" onclick="deleteSession(event, '${s.id}')">✕</button>`;
+    el.innerHTML = `
+      <div class="flex items-center gap-2 min-w-0 flex-1">
+        <span class="material-symbols-outlined text-[15px] ${active ? 'text-primary' : 'text-outline'}">chat_bubble_outline</span>
+        <span class="text-[12.5px] truncate">${escapeHtml(s.title)}</span>
+      </div>
+      <button class="opacity-0 group-hover:opacity-100 text-outline hover:text-red-400 text-[12px] px-1" title="Xóa" onclick="deleteSession(event, '${s.id}')">✕</button>`;
     list.appendChild(el);
   });
 }
@@ -248,36 +293,72 @@ function renderMarkdown(md = '') {
   return `<div class="md-content">${text}</div>`;
 }
 
-// ===== MESSAGES =====
+// ===== RENDER WELCOME HERO & MESSAGES =====
 function renderMessages() {
   const box = document.getElementById('messages');
   const s = getActiveSession();
   if (!s.messages.length) {
     box.innerHTML = `
-      <div class="welcome-shell">
-        <div class="welcome-head">
-          <img src="/static/avatar.png" alt="Võ Duy Bình" class="welcome-avatar" onerror="this.style.display='none'">
-          <div>
-            <h2>Trợ lý AI của Võ Duy Bình</h2>
-            <p>Tra cứu nhanh kinh nghiệm PM/BA/PO tại Reputyze Asia, dự án Full-Stack/AI, kỹ năng và thông tin liên hệ.</p>
+      <div class="welcome-hero flex-1 flex flex-col justify-center my-auto py-4">
+        <div class="text-center mb-7">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 mb-3">
+            <span class="material-symbols-outlined text-[15px] text-primary">auto_awesome</span>
+            <span class="text-[11px] font-semibold text-primary tracking-wide uppercase">Executive AI &amp; Portfolio Assistant</span>
           </div>
+          <h1 class="font-display font-bold text-3xl md:text-[40px] md:leading-[48px] text-on-surface tracking-tight mb-2.5">
+            Hello, I'm <span class="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">coDY AI</span>
+          </h1>
+          <p class="text-[14px] md:text-[15px] text-on-surface-variant max-w-xl mx-auto leading-relaxed">
+            Hỏi tôi bất cứ điều gì về <span class="text-on-surface font-medium">Võ Duy Bình</span> — IT Project Manager, BA/PO, Full-Stack &amp; Flutter Developer, và AI Automation Builder.
+          </p>
+          <p class="mt-1.5 text-[12px] text-outline">
+            Hoa Sen University · GPA 3.2/4.0 · Reputyze Asia PM/BA/PO
+          </p>
         </div>
-        <div class="starter-grid">
-          <button class="starter-card" onclick="quickAsk('Kinh nghiệm làm việc của Võ Duy Bình?')">
-            <strong>Kinh nghiệm thực chiến</strong>
-            <span>Reputyze Asia (Menas Group), ViewfinderMedia, FBNC, Inkdev, Microsoft for Startups.</span>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <button class="group text-left p-4 rounded-xl bg-surface-container-low/80 hover:bg-surface-container border border-outline-variant/40 hover:border-primary/40 transition-all active:scale-[0.99]" onclick="quickAsk('Kinh nghiệm làm việc tại Reputyze Asia và các công ty trước?')">
+            <div class="flex items-center justify-between mb-2.5">
+              <div class="w-9 h-9 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center text-primary">
+                <span class="material-symbols-outlined text-[20px]">business_center</span>
+              </div>
+              <span class="material-symbols-outlined text-[18px] text-outline group-hover:text-primary group-hover:translate-x-0.5 transition-all">arrow_forward</span>
+            </div>
+            <h3 class="font-display font-semibold text-[15px] text-on-surface mb-1">Work Experience</h3>
+            <p class="text-[12.5px] text-on-surface-variant">Reputyze Asia (Menas Group), ViewfinderMedia, FBNC, Inkdev &amp; Microsoft for Startups.</p>
           </button>
-          <button class="starter-card" onclick="quickAsk('/projects')">
-            <strong>Dự án &amp; Cuộc thi AI</strong>
-            <span>HTQLLH, DocuMind AI, ShopGenius AI, Flutter Task Planner, Vittel AI RACE 2026.</span>
+
+          <button class="group text-left p-4 rounded-xl bg-surface-container-low/80 hover:bg-surface-container border border-outline-variant/40 hover:border-secondary/40 transition-all active:scale-[0.99]" onclick="quickAsk('/projects')">
+            <div class="flex items-center justify-between mb-2.5">
+              <div class="w-9 h-9 rounded-lg bg-secondary/10 border border-secondary/20 flex items-center justify-center text-secondary">
+                <span class="material-symbols-outlined text-[20px]">deployed_code</span>
+              </div>
+              <span class="material-symbols-outlined text-[18px] text-outline group-hover:text-secondary group-hover:translate-x-0.5 transition-all">arrow_forward</span>
+            </div>
+            <h3 class="font-display font-semibold text-[15px] text-on-surface mb-1">Key Projects</h3>
+            <p class="text-[12.5px] text-on-surface-variant">HTQLLH, DocuMind AI (RAG), ShopGenius AI, Vittel AI RACE 2026 &amp; Flutter apps.</p>
           </button>
-          <button class="starter-card" onclick="quickAsk('/cv')">
-            <strong>Tóm tắt CV &amp; Chứng chỉ</strong>
-            <span>ĐH Hoa Sen (GPA 3.2/4.0), IELTS 6.0, MOS &amp; định hướng nghề nghiệp.</span>
+
+          <button class="group text-left p-4 rounded-xl bg-surface-container-low/80 hover:bg-surface-container border border-outline-variant/40 hover:border-tertiary/40 transition-all active:scale-[0.99]" onclick="quickAsk('/cv')">
+            <div class="flex items-center justify-between mb-2.5">
+              <div class="w-9 h-9 rounded-lg bg-tertiary/10 border border-tertiary/20 flex items-center justify-center text-tertiary">
+                <span class="material-symbols-outlined text-[20px]">workspace_premium</span>
+              </div>
+              <span class="material-symbols-outlined text-[18px] text-outline group-hover:text-tertiary group-hover:translate-x-0.5 transition-all">arrow_forward</span>
+            </div>
+            <h3 class="font-display font-semibold text-[15px] text-on-surface mb-1">CV &amp; Certifications</h3>
+            <p class="text-[12.5px] text-on-surface-variant">ĐH Hoa Sen (GPA 3.2/4.0), IELTS 6.0, MOS Specialist &amp; tóm tắt hồ sơ.</p>
           </button>
-          <button class="starter-card" onclick="quickAsk('Liên hệ qua đâu?')">
-            <strong>Thông tin liên hệ</strong>
-            <span>Email, SĐT/Zalo, Portfolio voduybinh272005.me &amp; CV Hub.</span>
+
+          <button class="group text-left p-4 rounded-xl bg-surface-container-low/80 hover:bg-surface-container border border-outline-variant/40 hover:border-primary/40 transition-all active:scale-[0.99]" onclick="quickAsk('/contact')">
+            <div class="flex items-center justify-between mb-2.5">
+              <div class="w-9 h-9 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center text-primary">
+                <span class="material-symbols-outlined text-[20px]">alternate_email</span>
+              </div>
+              <span class="material-symbols-outlined text-[18px] text-outline group-hover:text-primary group-hover:translate-x-0.5 transition-all">arrow_forward</span>
+            </div>
+            <h3 class="font-display font-semibold text-[15px] text-on-surface mb-1">Contact &amp; Links</h3>
+            <p class="text-[12.5px] text-on-surface-variant">Email, SĐT/Zalo, GitHub, LinkedIn, Portfolio &amp; CV Hub.</p>
           </button>
         </div>
       </div>`;
@@ -290,40 +371,45 @@ function renderMessages() {
 
 function appendMessageDOM(m) {
   const box = document.getElementById('messages');
-  const welcome = box.querySelector('.welcome-shell');
+  const welcome = box.querySelector('.welcome-hero');
   if (welcome) welcome.remove();
 
   const row = document.createElement('div');
-  row.className = `msg-row ${m.role}`;
   if (m.role === 'user') {
+    row.className = 'flex justify-end';
     row.innerHTML = `
-      <div class="msg-av">B</div>
-      <div class="msg-body">
-        <div class="bubble">${escapeHtml(m.content)}</div>
-        <div class="msg-meta"><span>${m.time}</span></div>
+      <div class="max-w-[82%] flex flex-col items-end gap-1">
+        <div class="px-4 py-2.5 rounded-2xl rounded-br-sm bg-gradient-to-r from-primary-container/90 to-secondary-container/90 text-white text-[14px] leading-relaxed shadow-md">${escapeHtml(m.content)}</div>
+        <span class="text-[11px] text-outline px-1">${m.time}</span>
       </div>`;
   } else {
     const pct = Math.min(m.confidence || 0, 100);
     const sourcesHtml = m.sources?.length
-      ? `<div class="sources">Nguồn: ${m.sources.map(s => `<span class="source-tag">${escapeHtml(s)}</span>`).join('')}</div>`
+      ? `<div class="mt-3 pt-2.5 border-t border-outline-variant/30 flex flex-wrap items-center gap-1.5 text-[11px] text-outline">
+          <span>Nguồn:</span>
+          ${m.sources.map(s => `<span class="px-2 py-0.5 rounded bg-surface-container border border-outline-variant/40 text-on-surface-variant">${escapeHtml(s)}</span>`).join('')}
+        </div>`
       : '';
+    row.className = 'flex items-start gap-3';
     row.innerHTML = `
-      <div class="msg-av"><img src="/static/avatar.png" alt="coDY" onerror="this.outerHTML='AI'"></div>
-      <div class="msg-body">
-        <div class="bubble">
+      <img src="static/avatar.png" alt="coDY" class="w-8 h-8 rounded-full object-cover object-top border border-outline-variant/50 shrink-0 mt-0.5" onerror="this.style.display='none'"/>
+      <div class="flex-1 min-w-0 flex flex-col gap-1.5">
+        <div class="p-4 rounded-2xl rounded-tl-sm bg-surface-container-low border border-outline-variant/40 text-[14px] text-on-surface leading-relaxed">
           <div class="answer-slot">${renderMarkdown(m.content)}</div>
           ${sourcesHtml}
         </div>
-        <div class="confidence-bar"><div class="confidence-fill" style="width:${pct}%"></div></div>
-        <div class="msg-meta">
+        <div class="h-0.5 w-full rounded bg-surface-container overflow-hidden">
+          <div class="h-full bg-gradient-to-r from-primary-container to-secondary" style="width:${pct}%"></div>
+        </div>
+        <div class="flex items-center gap-3 text-[11px] text-outline px-1">
           <span>${m.time}</span>
           <span>Độ khớp ${pct}%</span>
           ${m.mode ? `<span>· ${escapeHtml(m.mode)}</span>` : ''}
-          <div class="msg-actions">
-            <button class="msg-act-btn" onclick="speakText(this)">Đọc</button>
-            <button class="msg-act-btn" onclick="copyMsg(this)">Copy</button>
-            <button class="msg-act-btn" onclick="sendFeedback('up', this)">👍</button>
-            <button class="msg-act-btn" onclick="sendFeedback('down', this)">👎</button>
+          <div class="ml-auto flex items-center gap-2">
+            <button class="hover:text-on-surface" onclick="speakText(this)">Đọc</button>
+            <button class="hover:text-on-surface" onclick="copyMsg(this)">Copy</button>
+            <button class="hover:text-secondary" onclick="sendFeedback('up', this)">👍</button>
+            <button class="hover:text-red-400" onclick="sendFeedback('down', this)">👎</button>
           </div>
         </div>
       </div>`;
@@ -358,7 +444,7 @@ async function sendMsg() {
   saveSessions();
   scrollToBottom();
 
-  const botMsg = { role: 'bot', content: '...', time: getTime(), sources: [], confidence: 0, mode: '' };
+  const botMsg = { role: 'bot', content: 'Đang suy nghĩ...', time: getTime(), sources: [], confidence: 0, mode: '' };
   const botRow = appendMessageDOM(botMsg);
   const slot = botRow.querySelector('.answer-slot');
 
@@ -374,14 +460,11 @@ async function sendMsg() {
           llmConfig: llmConfig.provider ? llmConfig : null
         })
       });
-
       if (!res.ok || !res.body) throw new Error('Stream unavailable');
 
       const reader = res.body.getReader();
       const decoder = new TextDecoder();
-      let buffer = '';
-      let accumulated = '';
-      let meta = {};
+      let buffer = '', accumulated = '', meta = {};
 
       while (true) {
         const { done, value } = await reader.read();
@@ -389,14 +472,12 @@ async function sendMsg() {
         buffer += decoder.decode(value, { stream: true });
         const events = buffer.split('\n\n');
         buffer = events.pop() || '';
-
         for (const ev of events) {
           const lines = ev.split('\n');
           const eventName = (lines.find(l => l.startsWith('event:')) || '').slice(6).trim();
           const dataStr = (lines.find(l => l.startsWith('data:')) || '').slice(5).trim();
           if (!dataStr) continue;
           const payload = JSON.parse(dataStr);
-
           if (eventName === 'token') {
             accumulated += payload.token;
             slot.innerHTML = renderMarkdown(accumulated);
@@ -406,7 +487,6 @@ async function sendMsg() {
           }
         }
       }
-
       botMsg.content = accumulated || 'Không có phản hồi.';
       botMsg.sources = meta.sources || [];
       botMsg.confidence = meta.confidence ?? 0;
@@ -418,7 +498,6 @@ async function sendMsg() {
       botMsg.confidence = offline.confidence;
       botMsg.mode = offline.mode;
     }
-
     botRow.remove();
     session.messages.push(botMsg);
     appendMessageDOM(botMsg);
@@ -453,12 +532,19 @@ function runQuickCommand(cmd) {
 }
 
 // ===== COMMAND PALETTE =====
-function openCommandPalette() {
-  document.getElementById('cmd-modal').classList.add('open');
+function openCommandModal() {
+  const modal = document.getElementById('command-modal');
+  modal.classList.remove('hidden');
+  modal.classList.add('flex');
   const inp = document.getElementById('cmd-search');
   inp.value = '';
   filterCommands('');
   setTimeout(() => inp.focus(), 40);
+}
+function closeCommandModal() {
+  const modal = document.getElementById('command-modal');
+  modal.classList.add('hidden');
+  modal.classList.remove('flex');
 }
 function filterCommands(q) {
   const list = document.getElementById('cmd-list');
@@ -466,11 +552,13 @@ function filterCommands(q) {
   const items = COMMANDS.filter(c => !norm || c.label.toLowerCase().includes(norm) || c.hint.toLowerCase().includes(norm));
   list.innerHTML = '';
   items.forEach(c => {
-    const el = document.createElement('div');
-    el.className = 'cmd-item';
-    el.innerHTML = `<strong>${escapeHtml(c.label)}</strong><span>${escapeHtml(c.hint)}</span>`;
-    el.onclick = () => { closeModal('cmd-modal'); c.action(); };
-    list.appendChild(el);
+    const btn = document.createElement('button');
+    btn.className = 'flex items-center justify-between px-3 py-2.5 rounded-lg hover:bg-surface-container text-on-surface text-[13px] w-full text-left';
+    btn.innerHTML = `
+      <span class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px] text-primary">${c.icon}</span>${escapeHtml(c.label)}</span>
+      <span class="text-[11px] text-outline font-mono">${escapeHtml(c.hint)}</span>`;
+    btn.onclick = () => { closeCommandModal(); c.action(); };
+    list.appendChild(btn);
   });
 }
 
@@ -482,8 +570,8 @@ function toggleVoiceInput() {
   if (isRecording && recognition) { recognition.stop(); return; }
   recognition = new SpeechRec();
   recognition.lang = 'vi-VN';
-  recognition.onstart = () => { isRecording = true; btn.classList.add('recording'); };
-  recognition.onend = () => { isRecording = false; btn.classList.remove('recording'); };
+  recognition.onstart = () => { isRecording = true; btn.classList.add('text-red-400'); };
+  recognition.onend = () => { isRecording = false; btn.classList.remove('text-red-400'); };
   recognition.onresult = e => {
     const input = document.getElementById('user-input');
     input.value = (input.value ? input.value + ' ' : '') + e.results[0][0].transcript;
@@ -494,13 +582,13 @@ function toggleVoiceInput() {
 function speakText(btn) {
   if (!window.speechSynthesis) return showToast('Không hỗ trợ đọc giọng nói');
   window.speechSynthesis.cancel();
-  const text = (btn.closest('.msg-row')?.dataset.rawText || '').replace(/[#*`[\]()]/g, '');
+  const text = (btn.closest('[data-raw-text]')?.dataset.rawText || '').replace(/[#*`[\]()]/g, '');
   const utter = new SpeechSynthesisUtterance(text);
   utter.lang = 'vi-VN';
   window.speechSynthesis.speak(utter);
 }
 function copyMsg(btn) {
-  navigator.clipboard.writeText(btn.closest('.msg-row')?.dataset.rawText || '');
+  navigator.clipboard.writeText(btn.closest('[data-raw-text]')?.dataset.rawText || '');
   showToast('Đã copy nội dung');
 }
 function sendFeedback(vote, btn) {
@@ -510,7 +598,7 @@ function sendFeedback(vote, btn) {
       body: JSON.stringify({ vote })
     }).catch(() => {});
   }
-  btn.textContent = vote === 'up' ? '✓' : '✓';
+  btn.textContent = '✓';
   showToast('Cảm ơn phản hồi của bạn');
 }
 
@@ -560,7 +648,9 @@ async function reindexKnowledge() {
   if (data.ok) { showToast(`Đã re-index ${data.stats.chunks} chunks`); updateStats(); }
 }
 function openModal(id) {
-  document.getElementById(id).classList.add('open');
+  const m = document.getElementById(id);
+  m.classList.remove('hidden');
+  m.classList.add('flex');
   if (id === 'settings-modal') {
     const cfg = getSavedSettings();
     document.getElementById('llm-provider').value = cfg.provider || '';
@@ -568,33 +658,38 @@ function openModal(id) {
     document.getElementById('llm-model').value = cfg.model || '';
   }
 }
-function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+function closeModal(id) {
+  const m = document.getElementById(id);
+  m.classList.add('hidden');
+  m.classList.remove('flex');
+}
 function closeModalOnBackdrop(e, id) { if (e.target.id === id) closeModal(id); }
 
 // ===== UTILS =====
 function getTime() { return new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }); }
 function autoResize(el) { el.style.height = 'auto'; el.style.height = Math.min(el.scrollHeight, 120) + 'px'; }
 function handleKey(e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMsg(); } }
-function scrollToBottom() { const b = document.getElementById('messages'); b.scrollTo({ top: b.scrollHeight, behavior: 'smooth' }); }
+function scrollToBottom() { window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' }); }
 function toggleTheme() {
   isDark = !isDark;
-  document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
-  document.getElementById('theme-btn').textContent = isDark ? '🌙' : '☀️';
-}
-function toggleSidebar() {
-  sidebarOpen = !sidebarOpen;
-  document.getElementById('sidebar').classList.toggle('collapsed', !sidebarOpen);
+  document.documentElement.classList.toggle('dark', isDark);
+  const icon = document.getElementById('theme-icon');
+  if (icon) icon.textContent = isDark ? 'dark_mode' : 'light_mode';
 }
 function showToast(msg) {
   const t = document.getElementById('toast');
   t.textContent = msg;
-  t.classList.add('show');
-  setTimeout(() => t.classList.remove('show'), 2500);
+  t.classList.remove('opacity-0', 'translate-y-4');
+  t.classList.add('opacity-100', 'translate-y-0');
+  setTimeout(() => {
+    t.classList.add('opacity-0', 'translate-y-4');
+    t.classList.remove('opacity-100', 'translate-y-0');
+  }, 2500);
 }
 function exportChat(ext = 'md') {
   const s = getActiveSession();
   if (!s.messages.length) return showToast('Chưa có tin nhắn nào!');
-  let out = `# Chat với coDY — ${s.title}\n\n`;
+  let out = `# Chat với coDY AI — ${s.title}\n\n`;
   s.messages.forEach(m => { out += `### [${m.time}] ${m.role === 'user' ? 'Bạn' : 'coDY AI'}\n${m.content}\n\n`; });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([out], { type: 'text/markdown;charset=utf-8' }));
@@ -627,28 +722,26 @@ async function updateStats() {
 document.addEventListener('keydown', e => {
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
     e.preventDefault();
-    openCommandPalette();
+    openCommandModal();
   } else if (e.key === 'Escape') {
-    ['cmd-modal', 'settings-modal', 'knowledge-modal'].forEach(closeModal);
+    closeCommandModal();
+    closeModal('settings-modal');
+    closeModal('knowledge-modal');
   }
 });
 
 document.addEventListener('DOMContentLoaded', () => {
   const bar = document.getElementById('chips-bar');
   CHIPS.forEach(c => {
-    const el = document.createElement('div');
-    el.className = 'chip';
-    el.textContent = c;
-    el.onclick = () => quickAsk(c);
-    bar.appendChild(el);
+    const btn = document.createElement('button');
+    btn.className = `shrink-0 px-3 py-1 rounded-full bg-surface-container/80 hover:bg-surface-container-high border border-outline-variant/40 text-on-surface-variant ${c.color} text-[12px] font-medium transition-all`;
+    btn.textContent = c.label;
+    btn.onclick = () => quickAsk(c.q);
+    bar.appendChild(btn);
   });
   renderSessions();
   renderMessages();
   renderPluginsView();
   updateStats();
-  if (window.innerWidth < 780) {
-    sidebarOpen = false;
-    document.getElementById('sidebar').classList.add('collapsed');
-  }
   document.getElementById('user-input').focus();
 });
